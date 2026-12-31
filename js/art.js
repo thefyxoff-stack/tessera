@@ -162,5 +162,3 @@ window.TESSERA_ART = (function(){
     badgeSeal, postageStamp
   };
 })();
-
-
