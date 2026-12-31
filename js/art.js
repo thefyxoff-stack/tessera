@@ -89,10 +89,10 @@ window.TESSERA_ART = (function(){
         <path d="M30 28H47C47 21 57 21 57 28H74V45C81 45 81 55 74 55V72H30V28Z" fill="${CORAL}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
       </g>
       <g transform="rotate(10 118 46)">
-        <path d="M92 22H109C109 15 119 15 119 22H136V66H119C119 59 109 59 109 66H92V22Z" fill="${COBALT}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M92 22H109C109 15 119 15 119 22H136V66H119C119 59 109 59 109 66H92V22Z" fill="#FAF6EE" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
       </g>
       <g transform="rotate(-4 86 68)">
-        <path d="M70 50H104V62C111 62 111 71 104 71V84H70V50Z" fill="${LIME}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M70 50H104V62C111 62 111 71 104 71V84H70V50Z" fill="${COBALT}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
       </g>
       <path d="M22 22C34 12 52 10 64 16M134 86C148 80 158 66 156 50" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
       <path d="M60 11L66 17L58 19M152 55L156 48L161 54" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -162,3 +162,5 @@ window.TESSERA_ART = (function(){
     badgeSeal, postageStamp
   };
 })();
+
+
