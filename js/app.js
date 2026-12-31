@@ -549,7 +549,6 @@
             <div class="ts-spread-grid ts-reveal-el">
               <div class="ts-spread-card ts-binder-card">
                 <span class="ts-tape tl" style="--t:#FF5A36"></span>
-                <div class="ts-binder-holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                 <div class="ts-binder-body">
                   <span class="ts-sec-idx">03 / Collection</span>
                   <h2 class="ts-sec-title" style="font-size:clamp(32px,4.5vw,48px)">Ton carnet<br>de timbres.</h2>
@@ -567,7 +566,6 @@
               </div>
 
               <div class="ts-spread-card dark ts-kiosque-card">
-                <div class="ts-grommets" aria-hidden="true"><i></i><i></i></div>
                 <div>
                   <span class="ts-sec-idx" style="color:var(--lime)">04 / Archives</span>
                   <h2 class="ts-sec-title" style="font-size:clamp(32px,4.5vw,48px)">Le kiosque<br>des 14 jours.</h2>
