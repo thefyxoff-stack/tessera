@@ -1279,4 +1279,162 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--cobalt); ou
     height: auto !important;
     aspect-ratio: auto !important;
   }
+
+  /* Supprime les zones de scroll à 2 doigts (overflow interne) */
+  .ts-panel { overflow-y: visible !important; scrollbar-width: none; -ms-overflow-style: none; }
+  .ts-panel::-webkit-scrollbar { display: none; }
+
+  /* ================================================================
+     JOUEABILITÉ MOBILE — ÉCRAN DE JEU
+     ================================================================ */
+  .ts-play-shell { min-height: 100dvh; overflow: visible; }
+  .ts-game-layout { padding: 6px 8px 8px; gap: 6px; }
+
+  /* HUD compact */
+  .ts-game-hud { flex-direction: column; align-items: stretch; gap: 6px; padding: 7px 10px; }
+  .ts-hud-left { flex-direction: column; align-items: stretch; gap: 6px; width: 100%; }
+  .ts-hud-seg { width: 100%; max-width: none; }
+  .ts-hud-big { font-size: clamp(22px, 8vw, 28px); }
+  .ts-hud-compass svg { width: 32px; height: 32px; }
+
+  /* Board plus grand et centré */
+  .ts-game-mid { grid-template-columns: 1fr; gap: 8px; align-items: center; }
+  .ts-board-frame { width: 100% !important; max-width: none; padding: 4px; border-radius: 7px; box-sizing: border-box; }
+  .ts-board-frame.classic-ruler { padding-left: 9px; padding-top: 9px; }
+  .ts-ruler-left { width: 5px; left: 4px; top: 10px; bottom: 8px; }
+  .ts-ruler-top { left: 9px; right: 5px; top: 4px; height: 5px; }
+  .ts-card { aspect-ratio: 3 / 2; }
+  .ts-card canvas#board-cv { width: 100%; height: 100%; }
+
+  /* Masthead & checkers */
+  .ts-masthead { font-size: 8.5px; gap: 6px; margin-bottom: 3px; padding-bottom: 3px; border-bottom-width: 1.5px; }
+  .ts-checkers { height: 7px; margin-bottom: 3px; border-width: 1.5px; background-size: 10px 10px; }
+
+  /* Arena & tray */
+  .ts-arena { padding: 8px 10px 6px; gap: 6px; }
+  .ts-tray-wrap { padding: 5px 8px 6px; border-radius: 7px; box-sizing: border-box; }
+  .ts-tray { gap: 4px 6px; min-height: 64px; width: 100%; }
+  .pz-piece { cursor: grab; touch-action: none; }
+  .pz-piece:hover { transform: rotate(0deg) translateY(-1px) scale(1.03); }
+  .pz-piece.selected { transform: rotate(0deg) scale(1.08); }
+  .pz-piece canvas { width: 100%; height: 100%; }
+
+  /* Outils du bac plus grands pour le tactile */
+  .ts-tools { gap: 4px; }
+  .ts-tool-key { height: 34px; padding: 0 8px; font-size: 9.5px; border-radius: 6px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-tool-key span.lbl { gap: 4px; }
+  .ts-tool-key em { font-size: 8.5px; padding: 1px 4px; }
+
+  /* Score plaque */
+  .ts-score-plaque { padding: 8px 10px; gap: 8px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,0.42); }
+  .ts-hook { font-size: clamp(18px, 4vw, 22px); }
+  .ts-score-stub { padding: 3px 9px; border-radius: 4px; box-shadow: 2px 2px 0 #14171D; transform: rotate(1deg); }
+  .ts-score-stub span { font-size: 8px; }
+  .ts-score-stub b { font-size: clamp(24px, 3vw, 30px); }
+
+  /* Segments temps */
+  .ts-segments { gap: 3px; padding: 3px; border-radius: 4px; }
+  .ts-seg { height: 7px; border-radius: 1px; }
+
+  /* Clue box */
+  .ts-clue-box { padding: 6px 9px; gap: 6px; font-size: 10px; border-radius: 6px; border-width: 2px; }
+  .ts-clue-pattern { padding: 1px 6px; border-radius: 3px; border-width: 1.5px; letter-spacing: 0.1em; }
+
+  /* Carte réponse & input */
+  .ts-answer-card { padding: 8px 10px; gap: 5px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,0.42); }
+  .ts-answer-top { gap: 6px; }
+  .ts-status { font-size: 10px; }
+  .ts-try { width: 9px; height: 9px; border-width: 1.5px; }
+  .ts-chips { gap: 4px; min-height: 24px; }
+  .ts-chip { height: 26px; padding: 0 9px; font-size: 11px; box-shadow: 2px 2px 0 #14171D; }
+
+  .ts-form { gap: 5px; align-items: stretch; }
+  .ts-input { height: 40px; padding: 0 10px; font-size: 16px; border-radius: 5px; } /* 16px empêche le zoom iOS */
+  .ts-submit-btn { width: 42px; height: 42px; border-radius: 6px; border-width: 1.5px; font-size: 14px; }
+
+  /* Reveal */
+  .ts-reveal { padding: 10px 12px; gap: 6px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,0.42); }
+  .ts-reveal-tags { gap: 4px; }
+  .ts-tag-sticker { padding: 1px 6px; border-radius: 3px; border-width: 1.5px; font-size: 9px; }
+  .ts-reveal-name { font-size: clamp(22px, 4vw, 30px); }
+  .ts-reveal-fact { font-size: 11.5px; line-height: 1.4; }
+
+  /* Companion */
+  .ts-companion-mascot { width: 74px; }
+  .ts-companion-card { padding: 8px 10px; gap: 5px; border-radius: 7px; box-shadow: 3px 3px 0 var(--pm-accent); }
+  .ts-companion-msg { font-size: 11.5px; line-height: 1.2; }
+  .ts-companion-stats { gap: 4px; }
+  .ts-mini-stat { padding: 3px 4px; border-radius: 4px; border-width: 1.5px; }
+  .ts-mini-stat b { font-size: 15px; line-height: 0.95; }
+  .ts-mini-stat span { font-size: 8px; }
+
+  /* Watermark, compass, seal, pop */
+  .ts-arena-watermark { font-size: clamp(56px, 10vw, 110px); bottom: 100px; right: 12px; }
+  .ts-arena-compass { top: 8px; left: 8px; opacity: 0.2; }
+  .ts-seal { top: 8px; left: 8px; padding: 3px 10px; font-size: 16px; border-width: 2px; box-shadow: 3px 3px 0 #14171D; border-radius: 4px; transform: rotate(-5deg); }
+  .ts-pop-toast { padding: 4px 10px; border-radius: 4px; border-width: 2px; font-size: 16px; box-shadow: 2px 2px 0 #14171D; }
+  .ts-scan { width: 5px; box-shadow: 0 0 16px 6px rgba(201, 242, 90, 0.6); }
+  .ts-tray-done { padding: 10px 8px; font-size: 19px; gap: 6px; }
+  .ts-tool-key.giveup { height: 34px; font-size: 9.5px; padding: 0; }
+}
+
+@media (max-width: 480px) {
+  /* Jouabilité mobile très étroite */
+  .ts-game-layout { padding: 5px 6px 6px; gap: 5px; }
+  .ts-game-hud { padding: 6px 8px; gap: 5px; }
+  .ts-hud-big { font-size: clamp(18px, 7vw, 22px); }
+  .ts-board-frame { width: 100% !important; padding: 3px; border-radius: 6px; }
+  .ts-board-frame.classic-ruler { padding-left: 7px; padding-top: 7px; }
+  .ts-ruler-left { width: 4px; left: 3px; }
+  .ts-ruler-top { left: 7px; right: 4px; height: 4px; }
+  .ts-masthead { font-size: 8px; gap: 5px; }
+  .ts-checkers { height: 6px; margin-bottom: 2px; background-size: 9px 9px; }
+  .ts-arena { padding: 7px 9px 5px; gap: 5px; }
+  .ts-tray-wrap { padding: 4px 7px 5px; border-radius: 6px; }
+  .ts-tray { gap: 3px 5px; min-height: 58px; }
+  .pz-piece:hover { transform: rotate(0deg) translateY(-1px) scale(1.02); }
+  .pz-piece.selected { transform: rotate(0deg) scale(1.05); }
+  .ts-tools { gap: 3px; }
+  .ts-tool-key { height: 30px; padding: 0 7px; font-size: 9px; box-shadow: 1.5px 1.5px 0 rgba(0,0,0,0.42); }
+  .ts-tool-key span.lbl { gap: 3px; }
+  .ts-tool-key em { font-size: 8px; padding: 1px 3px; }
+  .ts-score-plaque { padding: 7px 9px; gap: 7px; border-radius: 6px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-hook { font-size: clamp(16px, 3.5vw, 19px); }
+  .ts-score-stub { padding: 2px 7px; border-radius: 3px; box-shadow: 1.5px 1.5px 0 #14171D; transform: rotate(0.5deg); }
+  .ts-score-stub span { font-size: 7.5px; }
+  .ts-score-stub b { font-size: clamp(20px, 2.8vw, 24px); }
+  .ts-segments { gap: 2px; padding: 2px; border-radius: 3px; }
+  .ts-seg { height: 6px; border-radius: 1px; }
+  .ts-clue-box { padding: 5px 8px; gap: 5px; font-size: 9.5px; border-radius: 5px; border-width: 1.5px; }
+  .ts-clue-pattern { padding: 1px 5px; border-radius: 2px; border-width: 1px; letter-spacing: 0.08em; }
+  .ts-answer-card { padding: 7px 9px; gap: 4px; border-radius: 6px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-answer-top { gap: 5px; }
+  .ts-status { font-size: 9.5px; }
+  .ts-try { width: 8px; height: 8px; border-width: 1.5px; }
+  .ts-chips { gap: 3px; min-height: 20px; }
+  .ts-chip { height: 24px; padding: 0 8px; font-size: 10.5px; box-shadow: 1.5px 1.5px 0 #14171D; }
+  .ts-form { gap: 4px; }
+  .ts-input { height: 38px; padding: 0 9px; font-size: 16px; border-radius: 4px; }
+  .ts-submit-btn { width: 38px; height: 38px; border-radius: 4px; border-width: 1.5px; font-size: 13px; }
+  .ts-reveal { padding: 9px 11px; gap: 5px; border-radius: 6px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-reveal-tags { gap: 3px; }
+  .ts-tag-sticker { padding: 1px 5px; border-radius: 2px; border-width: 1.5px; font-size: 8.5px; }
+  .ts-reveal-name { font-size: clamp(18px, 3.5vw, 24px); }
+  .ts-reveal-fact { font-size: 11px; line-height: 1.35; }
+  .ts-companion-mascot { width: 64px; }
+  .ts-companion-card { padding: 7px 9px; gap: 4px; border-radius: 6px; box-shadow: 2px 2px 0 var(--pm-accent); }
+  .ts-companion-msg { font-size: 10.5px; line-height: 1.15; }
+  .ts-companion-stats { gap: 3px; }
+  .ts-mini-stat { padding: 2px 3px; border-radius: 3px; border-width: 1.5px; }
+  .ts-mini-stat b { font-size: 13px; line-height: 0.9; }
+  .ts-mini-stat span { font-size: 7.5px; }
+  .ts-arena-watermark { font-size: clamp(44px, 9vw, 80px); bottom: 90px; right: 8px; }
+  .ts-arena-compass { top: 6px; left: 6px; opacity: 0.18; }
+  .ts-seal { top: 6px; left: 6px; padding: 2px 8px; font-size: 14px; border-width: 1.5px; box-shadow: 2px 2px 0 #14171D; border-radius: 3px; transform: rotate(-4deg); }
+  .ts-pop-toast { padding: 3px 9px; border-radius: 3px; border-width: 1.5px; font-size: 14px; box-shadow: 1.5px 1.5px 0 #14171D; }
+  .ts-scan { width: 4px; box-shadow: 0 0 12px 5px rgba(201, 242, 90, 0.55); }
+  .ts-tray-done { padding: 9px 7px; font-size: 17px; gap: 5px; }
+  .ts-tool-key.giveup { height: 30px; font-size: 9px; padding: 0; }
+  button, input, textarea { touch-action: manipulation; font-size: 16px; }
+  select { font-size: 16px; }
 }
