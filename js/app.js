@@ -227,7 +227,7 @@
   } catch(e){}
 
   function saveStore(){ try { localStorage.setItem('tessera_store', JSON.stringify(STORE)); } catch(e){} }
-  function unlockBadge(key){ if(BADGE_KEYS.includes(key)) STORE.badges[key] = true; }
+  function unlockBadge(key){ if(BADGE_KEYS.includes(key)){ STORE.badges[key] = true; saveStore(); } }
 
   A.setPulseHandler(() => {
     const mb = document.getElementById('btn-mute');
@@ -1500,6 +1500,7 @@
       r.quip = gaveUp ? `Passé (-${PENALTY.giveUp}). On passe à la suivante.` : `Raté 3/3 (-${r.roundLoss} sur ce drapeau).`;
       r.verdict = gaveUp ? 'Passé' : 'Raté 3/3'; r.seal = gaveUp ? 'PASSÉ' : 'RATÉ';
       A.playGiveUp();
+      saveStore();
     } else {
       r.mood = 'win';
       if(!STORE.discovered.includes(r.flag.code)) STORE.discovered.push(r.flag.code);
