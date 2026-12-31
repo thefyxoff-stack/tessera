@@ -489,26 +489,26 @@
               <p class="ts-sec-note">Tu poses les pièces, tu reconnais les bandes, tu encaisses tes points. Oui, c’est vraiment un passe-temps sérieux.</p>
             </div>
 
-            <div class="ts-story-grid ts-reveal-el">
-              <article class="ts-story-panel">
-                <span class="ts-step-num" style="--sc:#FF5A36;color:#FAF6EE">01 / Vrac</span>
-                ${ART.sketchStep1()}
-                <h3>Mélangé avec amour (et malice)</h3>
-                <p>Aucune pièce ne démarre à sa place. Le bac est en noir et blanc et contient plus de morceaux que la grille : à toi de trier.</p>
-              </article>
-              <article class="ts-story-panel">
-                <span class="ts-step-num" style="--sc:#C9F25A">02 / Calage</span>
-                ${ART.sketchStep2()}
-                <h3>Glisse, clique, clac</h3>
-                <p>Tu pars avec 500 points sur toute la partie : erreur de pièce, fausse pièce, indice, couleur ou chrono font baisser le compteur.</p>
-              </article>
-              <article class="ts-story-panel">
-                <span class="ts-step-num" style="--sc:#1E4ED8;color:#FAF6EE">03 / Flair</span>
-                ${ART.sketchStep3()}
-                <h3>Le coup de bluff</h3>
-                <p>Assemble d’abord 2 vraies pièces pour débloquer <em>Au flair</em> et deviner plus tôt afin de freiner la perte de temps.</p>
-              </article>
-            </div>
+    <div class="ts-carousel ts-reveal-el">
+      <article class="ts-story-panel">
+        <span class="ts-step-num" style="--sc:#FF5A36;color:#FAF6EE">01 / Vrac</span>
+        ${ART.sketchStep1()}
+        <h3>Mélangé avec amour (et malice)</h3>
+        <p>Aucune pièce ne démarre à sa place. Le bac est en noir et blanc et contient plus de morceaux que la grille : à toi de trier.</p>
+      </article>
+      <article class="ts-story-panel">
+        <span class="ts-step-num" style="--sc:#C9F25A">02 / Calage</span>
+        ${ART.sketchStep2()}
+        <h3>Glisse, clique, clac</h3>
+        <p>Tu pars avec 500 points sur toute la partie : erreur de pièce, fausse pièce, indice, couleur ou chrono font baisser le compteur.</p>
+      </article>
+      <article class="ts-story-panel">
+        <span class="ts-step-num" style="--sc:#1E4ED8;color:#FAF6EE">03 / Flair</span>
+        ${ART.sketchStep3()}
+        <h3>Le coup de bluff</h3>
+        <p>Assemble d'abord 2 vraies pièces pour débloquer <em>Au flair</em> et deviner plus tôt afin de freiner la perte de temps.</p>
+      </article>
+    </div>
 
             <div class="ts-demo-box ts-reveal-el">
               <div class="ts-demo-board-col">
@@ -546,10 +546,9 @@
 
         <section class="ts-band" id="sec-carnet">
           <div class="ts-container">
-            <div class="ts-spread-grid ts-reveal-el">
+            <div class="ts-carousel ts-reveal-el">
               <div class="ts-spread-card ts-binder-card">
                 <span class="ts-tape tl" style="--t:#FF5A36"></span>
-                <div class="ts-binder-holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                 <div class="ts-binder-body">
                   <span class="ts-sec-idx">03 / Collection</span>
                   <h2 class="ts-sec-title" style="font-size:clamp(32px,4.5vw,48px)">Ton carnet<br>de timbres.</h2>
@@ -567,7 +566,6 @@
               </div>
 
               <div class="ts-spread-card dark ts-kiosque-card">
-                <div class="ts-grommets" aria-hidden="true"><i></i><i></i></div>
                 <div>
                   <span class="ts-sec-idx" style="color:var(--lime)">04 / Archives</span>
                   <h2 class="ts-sec-title" style="font-size:clamp(32px,4.5vw,48px)">Le kiosque<br>des 14 jours.</h2>

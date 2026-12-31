@@ -1245,3 +1245,36 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--cobalt); ou
   button, input, textarea { touch-action: manipulation; font-size: 16px; }
   select { font-size: 16px; }
 }
+
+/* Carrousel — sections 1, 3 et 4 en défilement horizontal sur mobile */
+@media (max-width: 768px) {
+  .ts-carousel {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+  }
+  .ts-carousel > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    width: min(100%, 320px);
+  }
+
+  /* Drapeaux "clique pour révéler" — pas énormes sur mobile */
+  .ts-specimen-fan {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .ts-spec-btn {
+    max-width: 150px;
+    margin: 0 auto;
+  }
+  .ts-spec-btn canvas {
+    width: 120px !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+  }
+}
