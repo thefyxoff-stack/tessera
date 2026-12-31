@@ -1109,17 +1109,16 @@
 
         <div class="ts-game-mid">
           ${buildBoardBlock(r, m, boardChromeHtml, boardExtraCls)}
-          <div class="ts-game-side">
-            <div class="ts-score-plaque">
-              <h2 class="ts-hook">${hookText}</h2>
-              <div class="ts-score-stub" id="score-stub"><span>sur ${START_POINTS}</span><b id="score-val">${scoreDisplay}</b></div>
-            </div>
-            ${buildAnswerBlock(r, m, placedCount, totalCount, canGuess)}
-            ${buildCompanionBlock(r, m, roundSec)}
-          </div>
         </div>
-
         ${buildTrayBlock(r, placedCount, totalCount)}
+        <div class="ts-game-side">
+          <div class="ts-score-plaque">
+            <h2 class="ts-hook">${hookText}</h2>
+            <div class="ts-score-stub" id="score-stub"><span>sur ${START_POINTS}</span><b id="score-val">${scoreDisplay}</b></div>
+          </div>
+          ${buildAnswerBlock(r, m, placedCount, totalCount, canGuess)}
+          ${buildCompanionBlock(r, m, roundSec)}
+        </div>
       </div>
     `;
 
