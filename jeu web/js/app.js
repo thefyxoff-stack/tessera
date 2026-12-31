@@ -614,6 +614,7 @@
 
               <div class="ts-footer-bottom">
                 <span>Tessera, ${F.ALL.length} drapeaux dessinés sur canvas. Pas de pub, pas de compte.</span>
+                <span>Créé par <strong>w33d</strong></span>
                 <button type="button" class="ts-back-top" id="btn-back-top">${ART.iconDown()}<span>Remonter</span></button>
               </div>
             </div>
