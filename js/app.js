@@ -489,7 +489,7 @@
               <p class="ts-sec-note">Tu poses les pièces, tu reconnais les bandes, tu encaisses tes points. Oui, c’est vraiment un passe-temps sérieux.</p>
             </div>
 
-    <div class="ts-carousel ts-reveal-el">
+    <div class="ts-story-grid ts-reveal-el">
       <article class="ts-story-panel">
         <span class="ts-step-num" style="--sc:#FF5A36;color:#FAF6EE">01 / Vrac</span>
         ${ART.sketchStep1()}
@@ -546,7 +546,7 @@
 
         <section class="ts-band" id="sec-carnet">
           <div class="ts-container">
-            <div class="ts-carousel ts-reveal-el">
+            <div class="ts-spread-grid ts-reveal-el">
               <div class="ts-spread-card ts-binder-card">
                 <span class="ts-tape tl" style="--t:#FF5A36"></span>
                 <div class="ts-binder-holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
