@@ -29,7 +29,10 @@ html, body {
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
+body { position: relative; overscroll-behavior: none; }
 button, input, textarea { font-family: inherit; }
 button { cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
@@ -1026,11 +1029,449 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--cobalt); ou
   .ts-res-total { font-size: 86px; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 768px) {
+  .ts-container { padding-left: clamp(14px, 4vw, 24px); padding-right: clamp(14px, 4vw, 24px); }
+  .ts-hero { min-height: auto; padding: clamp(24px, 6vw, 40px) 0 clamp(26px, 5vw, 36px); }
+  .ts-hero-title { font-size: clamp(42px, 14vw, 80px); line-height: 0.9; }
+  .ts-hero-sub { font-size: clamp(18px, 4vw, 24px); max-width: none; }
+  .ts-hero-desc { font-size: 14px; max-width: none; }
+  .ts-hero-grid { gap: 26px 32px; }
+  .ts-hero-stage-card { max-width: 100%; }
+  .ts-hero-deck { padding: 14px 12px 12px; gap: 10px; }
+  .ts-specimen-fan { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ts-spec-btn canvas { aspect-ratio: 4 / 3; }
+  .ts-hero-bubble { max-width: 100%; font-size: 12px; padding: 6px 10px; }
+  .ts-pip-dock-btn { width: 110px; }
+  .ts-band { padding: clamp(26px, 5vw, 44px) 0; }
+  .ts-sec-title { font-size: clamp(30px, 7vw, 48px); }
+  .ts-story-panel { padding: 16px; gap: 8px; }
+  .ts-demo-box { padding: 18px 16px; gap: 18px; }
+  .ts-demo-board { max-width: 100%; padding: 8px; gap: 6px; }
+  .ts-demo-tile { aspect-ratio: 4 / 3; }
+  .ts-rooms-grid { gap: 16px; }
+  .ts-room-card { padding: 18px 16px 16px; gap: 12px; }
+  .ts-room-title { font-size: clamp(26px, 4.5vw, 34px); }
+  .ts-room-thumb { width: 100px; }
+  .ts-spread-card { padding: 18px 16px; gap: 12px; }
+  .ts-binder-card { padding-left: 22px; }
+  .ts-kiosque-card { padding-top: 20px; }
+  .ts-stamp-grid, .ts-badges-shelf { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .ts-stamp-wall canvas { width: 44px; height: 30px; }
+  .ts-footer { padding: 26px 0 18px; }
+  .ts-footer-grid { gap: 20px 24px; }
+  .ts-footer-pip { padding: 0 clamp(14px, 4vw, 24px); margin-bottom: -2px; }
+  .ts-footer-bubble { font-size: 17px; padding: 5px 10px; margin-bottom: 14px; }
+  .ts-footer-pip button { width: 104px; }
+  .ts-footer-room-btn { padding: 7px 10px; font-size: 10.5px; }
+  .ts-footer-links button, .ts-footer-links a { font-size: 11px; }
+  .ts-nav-links { display: none; }
   .ts-date-stamp, .ts-key span.ktxt { display: none; }
+  .ts-marquee { height: 36px; }
+  .ts-marquee-track { gap: 18px; font-size: 11px; }
+  .ts-key { height: 32px; padding: 0 10px; font-size: 10px; }
+  .ts-key.sq { width: 32px; }
+  .ts-cta { min-height: 46px; padding: 4px 6px 4px 16px; font-size: 13px; gap: 10px; }
+  .ts-cta-dot { width: 32px; height: 32px; font-size: 16px; }
+  .ts-scroll-link { font-size: 11px; padding: 6px 0; }
+  .ts-scroll-link, .ts-hand-note { white-space: normal; }
+  .ts-topbar { height: 52px; padding: 0 clamp(12px, 3vw, 24px); }
+  .ts-logo-text { font-size: 20px; }
+  .ts-logo-mark { width: 24px; height: 24px; }
+  .ts-top-right { gap: 6px; }
+  html { overflow-x: hidden; }
+  body { overflow-x: hidden; position: relative; }
+}
+
+@media (max-width: 560px) {
+  .ts-container { padding-left: 12px; padding-right: 12px; }
+  .ts-hero { padding: 20px 0 24px; }
+  .ts-hero-title { font-size: clamp(34px, 16vw, 64px); }
+  .ts-hero-grid { gap: 20px 24px; }
+  .ts-hero-deck { padding: 12px 10px 10px; }
+  .ts-specimen-fan { grid-template-columns: 1fr; gap: 8px; }
+  .ts-spec-btn canvas { width: 100%; aspect-ratio: 4 / 3; }
+  .ts-hero-bubble { font-size: 11px; padding: 5px 8px; margin-bottom: 12px; }
+  .ts-pip-dock-btn { width: 100px; }
+  .ts-sec-title { font-size: clamp(26px, 8vw, 40px); }
+  .ts-story-panel { padding: 14px; }
+  .ts-demo-box { padding: 14px 12px; gap: 14px; }
+  .ts-demo-board { padding: 6px; gap: 5px; }
+  .ts-demo-tile canvas { width: 100%; height: 100%; }
+  .ts-demo-copy h3 { font-size: clamp(20px, 4vw, 28px); }
+  .ts-rooms-grid { gap: 14px; }
+  .ts-room-card { padding: 16px 14px 14px; gap: 10px; }
+  .ts-room-title { font-size: clamp(22px, 5vw, 30px); }
+  .ts-room-body { grid-template-columns: 1fr; gap: 12px; }
+  .ts-room-thumb { width: 92px; aspect-ratio: 4 / 3; }
+  .ts-spread-card { padding: 16px 14px; gap: 10px; }
+  .ts-binder-card { padding-left: 18px; }
+  .ts-kiosque-card { padding-top: 16px; }
+  .ts-stamp-grid, .ts-badges-shelf { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .ts-stamp-wall canvas { width: 40px; height: 28px; }
   .ts-ticket-grid { grid-template-columns: 1fr; }
-  .ts-stamp-grid, .ts-badges-shelf { grid-template-columns: repeat(2, 1fr); }
-  .ts-room-body { grid-template-columns: 1fr; }
-  .ts-room-thumb { width: 118px; }
+  .ts-footer { padding: 22px 0 16px; }
+  .ts-footer-grid { gap: 16px 20px; }
+  .ts-footer-pip { padding: 0 12px; }
+  .ts-footer-bubble { font-size: 15px; padding: 4px 8px; margin-bottom: 12px; }
+  .ts-footer-pip button { width: 96px; }
+  .ts-footer-col-title { font-size: 10px; }
+  .ts-footer-room-btn { padding: 6px 8px; font-size: 10px; gap: 6px; }
+  .ts-footer-links { gap: 7px; }
+  .ts-footer-links button, .ts-footer-links a { font-size: 10.5px; padding: 2px 0; }
+  .ts-footer-bottom { font-size: 10px; gap: 10px 14px; padding-top: 14px; }
+  .ts-back-top { padding: 4px 9px; font-size: 9.5px; }
+  .ts-key { height: 30px; padding: 0 9px; font-size: 9.5px; box-shadow: 2px 2px 0 var(--ink); }
+  .ts-key.sq { width: 30px; }
+  .ts-cta { min-height: 44px; padding: 3px 5px 3px 14px; font-size: 12.5px; gap: 8px; }
+  .ts-cta-dot { width: 30px; height: 30px; font-size: 14px; }
+  .ts-scroll-link { font-size: 10.5px; padding: 5px 0; }
+  .ts-topbar { height: 50px; padding: 0 12px; }
+  .ts-logo-text { font-size: 18px; }
+  .ts-logo-mark { width: 22px; height: 22px; }
+  .ts-marquee { height: 34px; }
+  .ts-marquee-track { gap: 14px; font-size: 10px; letter-spacing: 0.04em; }
   .ts-specimen-fan { gap: 6px; }
+  .ts-spec-label { font-size: 9px; }
+  .ts-hero-deck-foot { font-size: 10px; gap: 6px; }
+  .ts-live-dot { gap: 4px; }
+  .ts-live-dot i { width: 6px; height: 6px; }
+  .ts-deck-meta { font-size: 9.5px; padding-bottom: 8px; }
+  .ts-story-panel h3 { font-size: 18px; }
+  .ts-story-panel p { font-size: 13.5px; }
+  .ts-step-num { font-size: 10px; padding: 1px 6px; }
+  .ts-demo-copy p { font-size: 13.5px; }
+  .ts-demo-meta { gap: 8px; }
+  .ts-room-tag { font-size: 9.5px; padding: 2px 7px; }
+  .ts-room-arrow { width: 30px; height: 30px; font-size: 18px; }
+  .ts-room-mood { font-size: 10px; }
+  .ts-room-desc { font-size: 13.5px; }
+  .ts-room-foot { font-size: 10.5px; gap: 8px; }
+  .ts-cta.full { width: 100%; }
+  .ts-footer-room-list { gap: 5px; }
+  .ts-passport-progress { padding: 8px 12px; gap: 5px; }
+  .ts-passport-row { font-size: 10px; }
+  .ts-passport-row b { font-size: 18px; }
+  .ts-stamp-art { width: 48px; height: 54px; }
+  .ts-postcard { gap: 10px; padding: 10px; }
+  .ts-postcard .ts-stamp-art { width: 48px; height: 54px; }
+  .ts-sheet-text { font-size: 11px; padding: 8px 10px; }
+  .ts-edition-row { padding: 5px 8px 5px 4px; gap: 8px; }
+  .ts-edition-row canvas { width: 40px; height: 26px; }
+  html { overflow-x: hidden; }
+  body { overflow-x: hidden; position: relative; }
+}
+
+@media (max-width: 768px) {
+  .ts-play-shell { min-height: 100dvh; overflow: visible; }
+  .ts-game-layout { padding: 8px 10px 10px; gap: 8px; }
+  .ts-game-hud { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 12px; }
+  .ts-hud-left { flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
+  .ts-hud-seg { width: 100%; max-width: none; }
+  .ts-hud-big { font-size: clamp(24px, 8vw, 32px); }
+  .ts-hud-compass svg { width: 34px; height: 34px; }
+  .ts-game-mid { grid-template-columns: 1fr; gap: 10px; }
+  .ts-board-frame { width: 100% !important; max-width: none; padding: 6px; border-radius: 8px; }
+  .ts-board-frame.classic-ruler { padding-left: 10px; padding-top: 10px; }
+  .ts-ruler-left { width: 6px; left: 4px; }
+  .ts-ruler-top { left: 10px; right: 6px; height: 6px; }
+  .ts-masthead { font-size: 9px; gap: 8px; margin-bottom: 4px; padding-bottom: 4px; }
+  .ts-checkers { height: 8px; margin-bottom: 4px; }
+  .ts-arena { padding: 10px 12px 8px; gap: 8px; }
+  .ts-tray-wrap { padding: 6px 10px 8px; border-radius: 8px; }
+  .ts-tray { gap: 5px 8px; min-height: 60px; }
+  .pz-piece { touch-action: none; }
+  .pz-piece:hover { transform: rotate(0deg) translateY(-2px) scale(1.05); }
+  .pz-piece.selected { transform: rotate(0deg) scale(1.08); }
+  .ts-tools { gap: 5px; }
+  .ts-tool-key { height: 34px; padding: 0 8px; font-size: 9.5px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-tool-key span.lbl { gap: 4px; }
+  .ts-tool-key em { font-size: 8.5px; padding: 1px 4px; }
+  .ts-score-plaque { padding: 8px 10px; gap: 8px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,0.42); }
+  .ts-hook { font-size: clamp(18px, 4vw, 24px); }
+  .ts-score-stub { padding: 3px 9px; border-radius: 4px; box-shadow: 2px 2px 0 #14171D; transform: rotate(1deg); }
+  .ts-score-stub span { font-size: 8px; }
+  .ts-score-stub b { font-size: clamp(24px, 3vw, 30px); }
+  .ts-segments { gap: 3px; padding: 3px; border-radius: 4px; }
+  .ts-seg { height: 7px; border-radius: 1px; }
+  .ts-clue-box { padding: 6px 9px; gap: 6px; font-size: 10px; }
+  .ts-clue-pattern { padding: 1px 6px; border-radius: 3px; border: 1px solid #14171D; letter-spacing: 0.1em; }
+  .ts-answer-card { padding: 8px 10px; gap: 5px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,0.42); }
+  .ts-answer-top { gap: 6px; }
+  .ts-status { font-size: 10px; }
+  .ts-try { width: 9px; height: 9px; border-width: 1.5px; }
+  .ts-chips { gap: 4px; min-height: 22px; }
+  .ts-chip { height: 24px; padding: 0 9px; font-size: 11px; box-shadow: 2px 2px 0 #14171D; }
+  .ts-form { gap: 5px; align-items: stretch; }
+  .ts-input { height: 38px; padding: 0 10px; font-size: 13px; border-radius: 5px; }
+  .ts-submit-btn { width: 38px; height: 38px; border-radius: 5px; border-width: 1.5px; }
+  .ts-reveal { padding: 10px 12px; gap: 6px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,0.42); }
+  .ts-reveal-tags { gap: 4px; }
+  .ts-tag-sticker { padding: 1px 6px; border-radius: 3px; border-width: 1.5px; font-size: 9px; }
+  .ts-reveal-name { font-size: clamp(22px, 4vw, 30px); }
+  .ts-reveal-fact { font-size: 11.5px; line-height: 1.4; }
+  .ts-companion-mascot { width: 74px; }
+  .ts-companion-card { padding: 8px 10px; gap: 5px; border-radius: 7px; box-shadow: 3px 3px 0 var(--pm-accent); }
+  .ts-companion-msg { font-size: 11.5px; line-height: 1.2; }
+  .ts-companion-stats { gap: 4px; }
+  .ts-mini-stat { padding: 3px 4px; border-radius: 4px; border-width: 1.5px; }
+  .ts-mini-stat b { font-size: 15px; line-height: 0.95; }
+  .ts-mini-stat span { font-size: 8px; }
+  .ts-arena-watermark { font-size: clamp(56px, 10vw, 110px); bottom: 100px; right: 12px; }
+  .ts-arena-compass { top: 8px; left: 8px; opacity: 0.2; }
+  .ts-seal { top: 8px; left: 8px; padding: 3px 10px; font-size: 16px; border-width: 2px; box-shadow: 3px 3px 0 #14171D; border-radius: 4px; transform: rotate(-5deg); }
+  .ts-pop-toast { padding: 4px 10px; border-radius: 4px; border-width: 2px; font-size: 16px; box-shadow: 2px 2px 0 #14171D; }
+  .ts-scan { width: 5px; box-shadow: 0 0 16px 6px rgba(201, 242, 90, 0.6); }
+  .ts-tray-done { padding: 10px 8px; font-size: 19px; gap: 6px; }
+  .ts-tool-key.giveup { height: 34px; font-size: 9.5px; padding: 0; }
+  .ts-result-shell { min-height: 100dvh; overflow: visible; }
+  .ts-res-left { padding: 14px; }
+  .ts-res-pip { width: clamp(100px, 16dvh, 132px); }
+  .ts-res-total { font-size: clamp(48px, 10vw, 80px); text-shadow: 4px 4px 0 var(--pm-accent); }
+  .ts-res-cap { font-size: 10px; padding: 3px 9px; border-radius: 3px; border-width: 1.5px; }
+  .ts-res-receipt { max-width: 100%; padding: 8px 10px; border-radius: 6px; box-shadow: 4px 4px 0 var(--pm-accent); gap: 6px; }
+  .ts-receipt-cell b { font-size: 20px; }
+  .ts-receipt-cell span { font-size: 8.5px; }
+  .ts-res-actions { max-width: 100%; gap: 8px; }
+  .ts-res-right { padding: 12px 10px 16px; gap: 10px; border-top: 2px solid var(--pm-border); }
+  .ts-res-list-title { font-size: 22px; }
+  .ts-folio-list { gap: 6px; }
+  .ts-folio-list li { padding: 6px 10px 6px 6px; gap: 10px; border-radius: 6px; box-shadow: 3px 3px 0 rgba(0,0,0,0.28); border-width: 2px; }
+  .ts-folio-flag { width: 50px; border-radius: 3px; border-width: 1.5px; }
+  .ts-folio-name { font-size: 13px; }
+  .ts-folio-bar { height: 6px; border-radius: 2px; border-width: 1.5px; }
+  .ts-folio-score b { font-size: 20px; line-height: 0.9; }
+  .ts-folio-score span { font-size: 8px; padding: 1px 5px; border-width: 1.5px; margin-top: 1px; }
+  .ts-sheet-wrap { padding: 12px; }
+  .ts-sheet-outer { max-width: 100%; }
+  .ts-sheet { max-height: 90dvh; border-radius: 10px; border-width: 2px; box-shadow: 6px 6px 0 var(--sheet-c, var(--lime)); }
+  .ts-sheet-head { padding: 11px 14px; border-width: 2px; gap: 10px; }
+  .ts-sheet-kicker { font-size: 9px; }
+  .ts-sheet-title { font-size: 24px; }
+  .ts-sheet-close { width: 30px; height: 30px; font-size: 18px; border-width: 1.5px; box-shadow: 1px 1px 0 var(--ink); border-radius: 4px; }
+  .ts-sheet-body { padding: 12px 14px 14px; gap: 10px; }
+  .ts-passport-progress { padding: 8px 12px; gap: 6px; border-radius: 5px; }
+  .ts-passport-row { font-size: 10px; }
+  .ts-passport-row b { font-size: 19px; }
+  .ts-passport-bar { height: 9px; border-radius: 2px; }
+  .ts-stamp-grid { gap: 6px; }
+  .ts-stat-sticker { padding: 8px 6px; border-radius: 5px; box-shadow: 2px 2px 0 var(--ink); border-width: 2px; }
+  .ts-stat-sticker b { font-size: 24px; line-height: 0.92; }
+  .ts-stat-sticker span { font-size: 8.5px; }
+  .ts-badges-shelf { gap: 5px; }
+  .ts-badge-item { padding: 6px 4px; gap: 3px; border-radius: 5px; border-width: 2px; }
+  .ts-badge-item span { font-size: 8.5px; line-height: 1.15; }
+  .ts-ticket-grid { gap: 6px; }
+  .ts-ticket { border-radius: 5px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+  .ts-ticket-date { padding: 6px 3px; border-right-width: 1.5px; }
+  .ts-ticket-date b { font-size: 20px; line-height: 0.9; }
+  .ts-ticket-date span { font-size: 8px; margin-top: 1px; }
+  .ts-ticket-main { padding: 6px 8px; gap: 3px; }
+  .ts-ticket-status { font-size: 9.5px; }
+  .ts-ticket-dots { gap: 2px; }
+  .ts-ticket-dots i { width: 6px; height: 6px; border-width: 1.5px; }
+  .ts-postcard { gap: 10px; padding: 10px; border-radius: 5px; box-shadow: 3px 3px 0 var(--ink); border-width: 2px; }
+  .ts-stamp-art { width: 48px; height: 54px; transform: rotate(3deg); }
+  .ts-sheet-text { width: 100%; padding: 8px 10px; border-radius: 4px; border-width: 2px; font-size: 11px; line-height: 1.5; }
+  .ts-edition-row { padding: 5px 8px 5px 4px; gap: 8px; border-radius: 5px; border-width: 2px; }
+  .ts-edition-row canvas { width: 40px; height: 26px; border-radius: 2px; border-width: 1.5px; }
+  .ts-ed-pill { padding: 2px 6px; border-radius: 3px; border-width: 1.5px; font-size: 9px; }
+  .ts-ed-pill b { font-size: inherit; }
+  .ts-edition-strip { gap: 4px; }
+  .ts-tries { gap: 4px; }
+}
+
+@media (max-width: 480px) {
+  .ts-hero-title { font-size: clamp(30px, 18vw, 52px); }
+  .ts-hero-sub { font-size: clamp(16px, 5vw, 20px); }
+  .ts-hero-desc { font-size: 13px; line-height: 1.5; }
+  .ts-hero-actions { gap: 10px 14px; flex-direction: column; align-items: stretch; }
+  .ts-cta { width: 100%; justify-content: center; }
+  .ts-scroll-link { width: 100%; justify-content: center; text-align: center; border-bottom: none; padding: 10px 0; border: 2px dashed var(--ink); border-radius: 6px; background: var(--paper); }
+  .ts-specimen-fan { grid-template-columns: 1fr; gap: 6px; }
+  .ts-spec-btn canvas { width: 100%; }
+  .ts-hero-bubble { font-size: 10.5px; padding: 4px 7px; }
+  .ts-pip-dock-btn { width: 90px; }
+  .ts-story-panel { padding: 12px; gap: 6px; }
+  .ts-story-panel h3 { font-size: 16px; }
+  .ts-story-panel p { font-size: 13px; }
+  .ts-demo-box { padding: 12px 10px; gap: 12px; }
+  .ts-demo-copy h3 { font-size: clamp(18px, 4.5vw, 24px); }
+  .ts-demo-copy p { font-size: 13px; }
+  .ts-room-card { padding: 14px 12px 12px; gap: 8px; }
+  .ts-room-title { font-size: clamp(20px, 5vw, 26px); }
+  .ts-room-thumb { width: 80px; }
+  .ts-room-tag { font-size: 9px; padding: 2px 6px; }
+  .ts-room-arrow { width: 28px; height: 28px; font-size: 16px; }
+  .ts-room-mood { font-size: 9.5px; }
+  .ts-room-desc { font-size: 13px; max-width: none; }
+  .ts-spread-card { padding: 14px 12px; gap: 8px; }
+  .ts-binder-card { padding-left: 16px; }
+  .ts-kiosque-card { padding-top: 14px; }
+  .ts-stamp-grid, .ts-badges-shelf { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .ts-stamp-wall canvas { width: 36px; height: 24px; }
+  .ts-footer { padding: 20px 0 14px; }
+  .ts-footer-grid { gap: 14px 18px; }
+  .ts-footer-pip { padding: 0 10px; }
+  .ts-footer-bubble { font-size: 14px; padding: 3px 7px; margin-bottom: 10px; }
+  .ts-footer-pip button { width: 88px; }
+  .ts-footer-col-title { font-size: 9.5px; margin-bottom: 8px; }
+  .ts-footer-room-btn { padding: 5px 7px; font-size: 9.5px; gap: 5px; }
+  .ts-footer-links { gap: 6px; }
+  .ts-footer-links button, .ts-footer-links a { font-size: 10px; }
+  .ts-footer-bottom { font-size: 9.5px; gap: 8px 12px; padding-top: 12px; flex-direction: column; align-items: center; text-align: center; }
+  .ts-back-top { width: 100%; justify-content: center; padding: 5px 10px; }
+  .ts-key { height: 28px; padding: 0 8px; font-size: 9px; }
+  .ts-key.sq { width: 28px; }
+  .ts-cta { min-height: 42px; padding: 3px 4px 3px 12px; font-size: 12px; }
+  .ts-cta-dot { width: 28px; height: 28px; font-size: 13px; }
+  .ts-scroll-link { font-size: 10px; padding: 8px 0; }
+  .ts-topbar { height: 48px; padding: 0 10px; }
+  .ts-logo-text { font-size: 16px; }
+  .ts-logo-mark { width: 20px; height: 20px; }
+  .ts-marquee { height: 32px; font-size: 10px; }
+  .ts-marquee-track { gap: 12px; letter-spacing: 0.03em; }
+  .ts-date-stamp { font-size: 10px; height: 28px; padding: 0 8px; }
+  .ts-specimen-fan { gap: 5px; }
+  .ts-spec-label { font-size: 8.5px; margin-top: 4px; }
+  .ts-hero-deck-foot { font-size: 9.5px; gap: 5px; padding-top: 8px; }
+  .ts-live-dot i { width: 5px; height: 5px; }
+  .ts-deck-meta { font-size: 9px; padding-bottom: 7px; }
+  .ts-demo-tile { aspect-ratio: 16 / 9; }
+  .ts-demo-tile canvas { width: 100%; height: 100%; }
+  .ts-room-foot { font-size: 10px; gap: 6px; padding-top: 10px; }
+  .ts-footer-room-list { gap: 4px; }
+  .ts-footer-links button, .ts-footer-links a { border-bottom-width: 1px; }
+  .ts-passport-progress { margin-bottom: 10px; padding: 7px 10px; }
+  .ts-passport-row b { font-size: 17px; }
+  .ts-stat-sticker b { font-size: 20px; }
+  .ts-stat-sticker span { font-size: 8px; }
+  .ts-badge-item { padding: 5px 3px; }
+  .ts-ticket { border-radius: 4px; }
+  .ts-ticket-date { padding: 5px 3px; }
+  .ts-ticket-date b { font-size: 18px; }
+  .ts-ticket-main { padding: 5px 7px; }
+  .ts-ticket-status { font-size: 9px; }
+  .ts-postcard { padding: 8px; gap: 8px; }
+  .ts-stamp-art { width: 44px; height: 50px; }
+  .ts-sheet-text { font-size: 10.5px; padding: 7px 9px; }
+  .ts-edition-row { padding: 4px 7px 4px 3px; gap: 6px; }
+  .ts-edition-row canvas { width: 36px; height: 24px; }
+  .ts-ed-pill { font-size: 8.5px; padding: 2px 5px; gap: 3px; }
+  html { overflow-x: hidden; }
+  body { overflow-x: hidden; position: relative; }
+  .ts-play-shell { min-height: 100dvh; overflow: visible; }
+  .ts-game-layout { padding: 6px 8px 8px; gap: 6px; }
+  .ts-game-hud { padding: 7px 10px; gap: 6px; }
+  .ts-hud-big { font-size: clamp(20px, 7vw, 26px); }
+  .ts-hud-seg { width: 100%; }
+  .ts-board-frame { width: 100% !important; padding: 5px; border-radius: 7px; }
+  .ts-board-frame.classic-ruler { padding-left: 8px; padding-top: 8px; }
+  .ts-ruler-left { width: 5px; left: 3px; }
+  .ts-ruler-top { left: 8px; right: 5px; height: 5px; }
+  .ts-masthead { font-size: 8.5px; gap: 6px; margin-bottom: 3px; padding-bottom: 3px; }
+  .ts-checkers { height: 7px; margin-bottom: 3px; }
+  .ts-arena { padding: 8px 10px 6px; gap: 6px; }
+  .ts-tray-wrap { padding: 5px 8px 6px; border-radius: 7px; }
+  .ts-tray { gap: 4px 6px; min-height: 56px; }
+  .pz-piece:hover { transform: rotate(0deg) translateY(-1px) scale(1.03); }
+  .pz-piece.selected { transform: rotate(0deg) scale(1.05); }
+  .ts-tools { gap: 4px; }
+  .ts-tool-key { height: 30px; padding: 0 7px; font-size: 9px; box-shadow: 1.5px 1.5px 0 rgba(0,0,0,0.42); }
+  .ts-tool-key span.lbl { gap: 3px; }
+  .ts-tool-key em { font-size: 8px; padding: 1px 3px; }
+  .ts-score-plaque { padding: 7px 9px; gap: 7px; border-radius: 6px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-hook { font-size: clamp(16px, 3.5vw, 20px); }
+  .ts-score-stub { padding: 2px 7px; border-radius: 3px; box-shadow: 1.5px 1.5px 0 #14171D; transform: rotate(0.5deg); }
+  .ts-score-stub span { font-size: 7.5px; }
+  .ts-score-stub b { font-size: clamp(20px, 2.8vw, 25px); }
+  .ts-segments { gap: 2px; padding: 2px; border-radius: 3px; }
+  .ts-seg { height: 6px; border-radius: 1px; }
+  .ts-clue-box { padding: 5px 8px; gap: 5px; font-size: 9.5px; border-radius: 5px; border-width: 1.5px; }
+  .ts-clue-pattern { padding: 1px 5px; border-radius: 2px; border-width: 1px; letter-spacing: 0.08em; }
+  .ts-answer-card { padding: 7px 9px; gap: 4px; border-radius: 6px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-answer-top { gap: 5px; }
+  .ts-status { font-size: 9.5px; }
+  .ts-try { width: 8px; height: 8px; border-width: 1.5px; }
+  .ts-chips { gap: 3px; min-height: 20px; }
+  .ts-chip { height: 22px; padding: 0 8px; font-size: 10.5px; box-shadow: 1.5px 1.5px 0 #14171D; }
+  .ts-form { gap: 4px; }
+  .ts-input { height: 34px; padding: 0 9px; font-size: 12px; border-radius: 4px; }
+  .ts-submit-btn { width: 34px; height: 34px; border-radius: 4px; border-width: 1.5px; }
+  .ts-reveal { padding: 9px 11px; gap: 5px; border-radius: 6px; box-shadow: 2px 2px 0 rgba(0,0,0,0.42); }
+  .ts-reveal-tags { gap: 3px; }
+  .ts-tag-sticker { padding: 1px 5px; border-radius: 2px; border-width: 1.5px; font-size: 8.5px; }
+  .ts-reveal-name { font-size: clamp(18px, 3.5vw, 24px); }
+  .ts-reveal-fact { font-size: 11px; line-height: 1.35; }
+  .ts-companion-mascot { width: 64px; }
+  .ts-companion-card { padding: 7px 9px; gap: 4px; border-radius: 6px; box-shadow: 2px 2px 0 var(--pm-accent); }
+  .ts-companion-msg { font-size: 10.5px; line-height: 1.15; }
+  .ts-companion-stats { gap: 3px; }
+  .ts-mini-stat { padding: 2px 3px; border-radius: 3px; border-width: 1.5px; }
+  .ts-mini-stat b { font-size: 13px; line-height: 0.9; }
+  .ts-mini-stat span { font-size: 7.5px; }
+  .ts-arena-watermark { font-size: clamp(44px, 9vw, 80px); bottom: 90px; right: 8px; }
+  .ts-arena-compass { top: 6px; left: 6px; opacity: 0.18; }
+  .ts-seal { top: 6px; left: 6px; padding: 2px 8px; font-size: 14px; border-width: 1.5px; box-shadow: 2px 2px 0 #14171D; border-radius: 3px; transform: rotate(-4deg); }
+  .ts-pop-toast { padding: 3px 9px; border-radius: 3px; border-width: 1.5px; font-size: 14px; box-shadow: 1.5px 1.5px 0 #14171D; }
+  .ts-scan { width: 4px; box-shadow: 0 0 12px 5px rgba(201, 242, 90, 0.55); }
+  .ts-tray-done { padding: 9px 7px; font-size: 17px; gap: 5px; }
+  .ts-tool-key.giveup { height: 30px; font-size: 9px; padding: 0; }
+  .ts-result-shell { min-height: 100dvh; overflow: visible; }
+  .ts-res-left { padding: 12px; }
+  .ts-res-pip { width: clamp(84px, 14dvh, 110px); }
+  .ts-res-total { font-size: clamp(40px, 9vw, 64px); text-shadow: 3px 3px 0 var(--pm-accent); }
+  .ts-res-cap { font-size: 9.5px; padding: 2px 8px; border-radius: 2px; border-width: 1.5px; }
+  .ts-res-receipt { max-width: 100%; padding: 7px 9px; border-radius: 5px; box-shadow: 3px 3px 0 var(--pm-accent); gap: 5px; }
+  .ts-receipt-cell b { font-size: 18px; }
+  .ts-receipt-cell span { font-size: 8px; }
+  .ts-res-actions { max-width: 100%; gap: 7px; }
+  .ts-res-right { padding: 10px 8px 14px; gap: 9px; border-top: 1.5px solid var(--pm-border); }
+  .ts-res-list-title { font-size: 20px; }
+  .ts-folio-list { gap: 5px; }
+  .ts-folio-list li { padding: 5px 9px 5px 5px; gap: 9px; border-radius: 5px; box-shadow: 2px 2px 0 rgba(0,0,0,0.28); border-width: 1.8px; }
+  .ts-folio-flag { width: 44px; border-radius: 2px; border-width: 1.5px; }
+  .ts-folio-name { font-size: 12px; }
+  .ts-folio-bar { height: 5px; border-radius: 1.5px; border-width: 1.5px; }
+  .ts-folio-score b { font-size: 18px; line-height: 0.85; }
+  .ts-folio-score span { font-size: 7.5px; padding: 1px 4px; border-width: 1.5px; margin-top: 1px; }
+  .ts-sheet-wrap { padding: 10px; }
+  .ts-sheet-outer { max-width: 100%; }
+  .ts-sheet { max-height: 92dvh; border-radius: 9px; border-width: 2px; box-shadow: 5px 5px 0 var(--sheet-c, var(--lime)); }
+  .ts-sheet-head { padding: 10px 12px; border-width: 1.5px; gap: 9px; }
+  .ts-sheet-kicker { font-size: 8.5px; }
+  .ts-sheet-title { font-size: 22px; }
+  .ts-sheet-close { width: 28px; height: 28px; font-size: 16px; border-width: 1.5px; box-shadow: 1px 1px 0 var(--ink); border-radius: 3px; }
+  .ts-sheet-body { padding: 10px 12px 12px; gap: 9px; }
+  .ts-passport-progress { padding: 7px 10px; gap: 5px; border-radius: 4px; }
+  .ts-passport-row { font-size: 9.5px; }
+  .ts-passport-row b { font-size: 18px; }
+  .ts-passport-bar { height: 8px; border-radius: 1.5px; }
+  .ts-stamp-grid { gap: 5px; }
+  .ts-stat-sticker { padding: 7px 5px; border-radius: 4px; box-shadow: 2px 2px 0 var(--ink); border-width: 1.8px; }
+  .ts-stat-sticker b { font-size: 22px; line-height: 0.9; }
+  .ts-stat-sticker span { font-size: 8px; }
+  .ts-badges-shelf { gap: 4px; }
+  .ts-badge-item { padding: 5px 3px; gap: 2px; border-radius: 4px; border-width: 1.8px; }
+  .ts-badge-item span { font-size: 8px; line-height: 1.1; }
+  .ts-ticket-grid { gap: 5px; }
+  .ts-ticket { border-radius: 4px; border-width: 1.8px; box-shadow: 2px 2px 0 var(--ink); }
+  .ts-ticket-date { padding: 5px 3px; border-right-width: 1.5px; }
+  .ts-ticket-date b { font-size: 18px; line-height: 0.85; }
+  .ts-ticket-date span { font-size: 7.5px; margin-top: 1px; }
+  .ts-ticket-main { padding: 5px 7px; gap: 2px; }
+  .ts-ticket-status { font-size: 9px; }
+  .ts-ticket-dots { gap: 2px; }
+  .ts-ticket-dots i { width: 5px; height: 5px; border-width: 1.5px; }
+  .ts-postcard { gap: 8px; padding: 8px; border-radius: 4px; box-shadow: 2px 2px 0 var(--ink); border-width: 1.8px; }
+  .ts-stamp-art { width: 44px; height: 50px; transform: rotate(2.5deg); }
+  .ts-sheet-text { width: 100%; padding: 7px 9px; border-radius: 3px; border-width: 1.8px; font-size: 10px; line-height: 1.4; }
+  .ts-edition-row { padding: 4px 7px 4px 3px; gap: 6px; border-radius: 4px; border-width: 1.8px; }
+  .ts-edition-row canvas { width: 36px; height: 24px; border-radius: 2px; border-width: 1.5px; }
+  .ts-ed-pill { padding: 2px 5px; border-radius: 2px; border-width: 1.5px; font-size: 8.5px; }
+  .ts-ed-pill b { font-size: inherit; }
+  .ts-edition-strip { gap: 3px; }
+  .ts-tries { gap: 3px; }
+  .ts-touch-none { touch-action: manipulation; }
+  button, input, textarea { touch-action: manipulation; font-size: 16px; }
+  select { font-size: 16px; }
 }
