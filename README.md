@@ -1,11 +1,3 @@
-Documents1
-
-
-
-
-README.md
-
-
 TESSERA
 Tous les drapeaux du monde en morceaux — recolle le puzzle et retrouve le pays.
 À propos
