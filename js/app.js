@@ -22,7 +22,7 @@
     {
       id: 'daily', idx: '01', title: 'Série du jour',
       moodLabel: 'Édition presse, grande une',
-      desc: 'Les mêmes 5 drapeaux pour tout le monde. De plus en plus de pièces dans le bac, toutes ne sont pas bonnes.',
+      desc: 'Les mêmes 5 drapeaux pour tout le monde. Reviens demain, Pip garde ta série au chaud.',
       color: '#1E4ED8', tape: '#C9F25A',
       rounds: 5, previewCode: 'FR', previewMissing: [0, 4],
       pipStart: 'La une du jour. 5 drapeaux, pas de rattrapage.'
@@ -30,7 +30,7 @@
     {
       id: 'classic', idx: '02', title: 'Classique',
       moodLabel: 'Atelier sage, tapis gradué',
-      desc: '5 drapeaux tirés au sort, de plus en plus de pièces dans le bac. Tranquille, sans chrono.',
+      desc: '5 drapeaux au calme, zéro perte de temps. Enchaîne les pièces, le combo te rend des points.',
       color: '#E05A3A', tape: '#C9F25A',
       rounds: 5, previewCode: 'BR', previewMissing: [1, 3, 5],
       pipStart: 'Mode zen. Coupe propre, respire, pose tes coins.'
@@ -38,7 +38,7 @@
     {
       id: 'sprint', idx: '03', title: 'Sprint 90s',
       moodLabel: 'Piste rétro, cockpit chrono',
-      desc: '90 secondes chrono, bac qui grossit au fil des drapeaux. Ton poignet va chauffer.',
+      desc: '90 secondes, +6 s par drapeau trouvé, +9 s au flair. Le chrono recule si tu es bon.',
       color: '#FF4D29', tape: '#141414',
       rounds: 99, previewCode: 'JP', previewMissing: [2, 3],
       pipStart: 'Départ lancé ! 90 secondes avant le gong.'
@@ -46,7 +46,7 @@
     {
       id: 'expert', idx: '04', title: 'Expert',
       moodLabel: 'Cabinet de nuit, boussole sortie',
-      desc: 'Tout tourne à 90°, nuit noire et un bac plein à craquer. Pour ceux qui aiment souffrir.',
+      desc: 'Tout tourne à 90°, bac plein d’intrus, mais ton combo rend le double. Souffre avec style.',
       color: '#B392FF', tape: '#F3C969',
       rounds: 5, previewCode: 'SC', previewMissing: [0, 2, 5],
       pipStart: 'Bienvenue en nocturne. Tourne avec [R] ou clic droit.'
@@ -75,8 +75,8 @@
     'Je vais noter ton nom dans mon carnet.',
     'Tu sais que y’a aussi un jeu autour de moi ?'
   ];
-  const PIP_GOOD = ['Bien posé.', 'Net.', 'Exactement là.', 'Joli coup de bec.', 'Ça claque comme un IKEA réussi.', 'Propre !'];
-  const PIP_BAD  = ['Pas ici, chef.', 'Raté, essaie à côté.', 'Regarde les encoches, pas juste le bleu.', 'L’autre coin ? Non, l’autre.', 'Mmm… presque. (Non.)'];
+  const PIP_GOOD = ['Bien posé.', 'Net.', 'Exactement là.', 'Joli coup de bec.', 'Ça claque comme un IKEA réussi.', 'Propre !', 'Le cutter est fier de toi.', 'On dirait presque un pro.', 'Clip. Musique pour mes oreilles de pigeon.', 'Encore une comme ça et je te laisse mon bonnet.'];
+  const PIP_BAD  = ['Pas ici, chef.', 'Raté, essaie à côté.', 'Regarde les encoches, pas juste le bleu.', 'L’autre coin ? Non, l’autre.', 'Mmm… presque. (Non.)', 'Cette pièce vient de porter plainte.', 'Le drapeau a dit non. Poliment, mais non.', 'Je fais semblant de ne pas avoir vu.'];
   const DEMO_SHUFFLE_QUIPS = [
     'Oups, j’ai renversé le bol. À toi !',
     'Encore un coup de ventilateur…',
@@ -116,6 +116,27 @@
     'HT|LI': 'Cherche le petit détail central.',
     'LI|HT': 'Cherche le petit détail central.'
   };
+
+  const LEVEL_NAMES = [
+    { name: 'Échauffement', goal: 'Pose les coins, trouve le rythme.' },
+    { name: 'Le bac grossit', goal: 'Plus de pièces, plus de menteuses.' },
+    { name: 'Sosies en embuscade', goal: 'Regarde les détails, pas seulement les couleurs.' },
+    { name: 'Pièces menteuses', goal: 'Trie les intrus sans perdre ton combo.' },
+    { name: 'Boss final', goal: 'Dernier drapeau. Fais-le propre.' }
+  ];
+  function levelInfo(modeId, idx){
+    if(modeId === 'sprint'){
+      const lvl = Math.floor(idx / 2) + 1;
+      return { name: `Niveau ${lvl}`, goal: lvl === 1 ? 'Trouve vite, gagne du temps.' : 'Le bac grossit, garde ton combo.' };
+    }
+    return LEVEL_NAMES[Math.min(idx, LEVEL_NAMES.length - 1)];
+  }
+  const FEVER_STEPS = [
+    { combo: 3, points: 5, label: 'PIP BONUS' },
+    { combo: 5, points: 5, label: 'EN FEU' },
+    { combo: 8, points: 10, label: 'MASSICOT D’OR' },
+    { combo: 12, points: 10, label: 'LÉGENDE DU BAC' }
+  ];
 
   const START_POINTS = 500;
   const PENALTY = {
@@ -532,7 +553,7 @@
         }).join('');
         footRight = `<span style="display:inline-flex;align-items:center;gap:8px"><span class="ts-mini-tiles">${tiles}</span><span>${todaySave ? todaySave.total + '/500' : '1×/jour'}</span></span>`;
       } else if(m.id === 'sprint') footRight = `<span>Record : ${STORE.stats.sprintBest || 0} pts</span>`;
-      else if(m.id === 'expert') footRight = `<span>Bac croissant, 90°</span>`;
+      else if(m.id === 'expert') footRight = `<span>Combo ×2, 90°</span>`;
       else {
         const regLbl = activeRegion === 'all' ? `${F.ALL.length} drapeaux` : REGIONS.find(x => x.id === activeRegion).label;
         footRight = `<span>Libre, ${regLbl}</span>`;
@@ -606,7 +627,7 @@
                   <button type="button" class="ts-scroll-link" id="btn-scroll-salles"><span>Les 4 salles</span>${ART.iconDown()}</button>
                 </div>
                 <div class="ts-hero-note-row">
-                  <span class="ts-hand-note" style="--nr:-2deg">sans pub, sans cookie louche, 100% pigeon</span>
+                  <span class="ts-hand-note" style="--nr:-2deg">${STORE.stats.streak > 0 ? `série de ${STORE.stats.streak} partie${STORE.stats.streak > 1 ? 's' : ''} parfaite${STORE.stats.streak > 1 ? 's' : ''}, Pip surveille` : STORE.stats.bestScore > 0 ? `record ${STORE.stats.bestScore}/500, tu peux le battre` : 'sans pub, sans cookie louche, 100% pigeon'}</span>
                 </div>
               </div>
 
@@ -1044,6 +1065,28 @@
     return actual;
   }
 
+  function awardPoints(amount, label, anchorEl){
+    if(!session || amount <= 0) return 0;
+    const prev = session.totalScore;
+    session.totalScore = Math.min(START_POINTS, prev + amount);
+    const actual = session.totalScore - prev;
+    if(session.round && actual > 0) session.round.roundLoss = Math.max(0, session.round.roundLoss - actual);
+    const scEl = $('score-val'); if(scEl) scEl.textContent = String(session.totalScore);
+    const stub = $('score-stub');
+    if(stub){ stub.classList.remove('ts-score-tick'); void stub.offsetWidth; stub.classList.add('ts-score-tick'); }
+    const seg = $('seg-wrap'); if(seg) seg.innerHTML = segmentsHtml(session.totalScore);
+    if(actual > 0) popToast(`${label || 'BONUS'} +${actual}`, false, anchorEl || $('board-card'));
+    return actual;
+  }
+
+  function addSprintTime(seconds, label, anchorEl){
+    if(!session || session.mode.id !== 'sprint' || seconds <= 0) return;
+    session.sprintLeft = Math.min(99, session.sprintLeft + seconds);
+    const tel = $('hud-clock'); if(tel) tel.textContent = fmtSec(session.sprintLeft);
+    const big = $('sprint-big-clock'); if(big) big.textContent = fmtSec(session.sprintLeft);
+    popToast(`${label || 'TEMPS'} +${seconds}s`, false, anchorEl || $('board-card'));
+  }
+
   function startMode(modeId, dateKey){
     stopClock();
     const mode = MODES.find(m => m.id === modeId) || MODES[0];
@@ -1074,7 +1117,7 @@
         if(r && !r.revealed && !r.judging){
           const roundSec = Math.floor((Date.now() - r.startedAt) / 1000);
           const rtel = $('round-time'); if(rtel) rtel.textContent = fmtSec(roundSec);
-          const targetLoss = Math.min(PENALTY.roundTimeCap, Math.floor(Math.max(0, roundSec - PENALTY.roundGraceSec) / PENALTY.roundSecStep));
+          const targetLoss = session.mode.id === 'classic' ? r.timeLoss : Math.min(PENALTY.roundTimeCap, Math.floor(Math.max(0, roundSec - PENALTY.roundGraceSec) / PENALTY.roundSecStep));
           const delta = targetLoss - r.timeLoss;
           if(delta > 0){ r.timeLoss += delta; deductPoints(delta, true); }
         }
@@ -1177,9 +1220,10 @@
       roundLoss: 0, timeLoss: 0, triesUsed: 0, hintCount: 0, geoHintUsed: false, trayColorUsed: false, wrongDrops: 0, decoysCaught: 0,
       selectedId: null, hoverCell: null, statusMsg: '', verdict: '', seal: '', won: false, judging: false,
       startedAt: Date.now(), durationSec: 0, mood: 'idle',
+      feverClaimed: [], flairAnnounced: false,
       quip: idx === 0
-        ? `${session.mode.pipStart} Certaines pièces ne vont pas sur la grille.`
-        : pick(DECOY_START_QUIPS)
+        ? `${session.mode.pipStart} ${levelInfo(session.mode.id, idx).goal}`
+        : `${levelInfo(session.mode.id, idx).name}. ${pick(DECOY_START_QUIPS)}`
     };
     if(savedRound){
       const r = session.round;
@@ -1303,7 +1347,9 @@
       <div class="ts-companion ${r._entered ? '' : 'ts-pip-enter'}">
         <div class="ts-companion-dock"><button type="button" class="ts-companion-mascot" id="btn-pip-play" title="Clique Pip">${ART.pipPeek(r.mood)}</button></div>
         <div class="ts-companion-card">
+          <div class="ts-level-line"><b>${esc(levelInfo(m.id, session.index).name)}</b><span>${esc(levelInfo(m.id, session.index).goal)}</span></div>
           <p class="ts-companion-msg" id="companion-msg">${esc(r.quip)}</p>
+          <div class="ts-fever" aria-label="Jauge combo"><span id="fever-label">Combo ×${Math.max(1, session.combo)} · bonus à ×3</span><div class="ts-fever-track"><i id="fever-fill" style="width:${Math.min(100, Math.max(1, session.combo) / 3 * 100)}%"></i></div></div>
           <div class="ts-companion-stats">
             <div class="ts-mini-stat"><b id="combo-val">×${Math.max(1, session.combo)}</b><span>Combo</span></div>
             <div class="ts-mini-stat"><b id="round-time">${fmtSec(roundSec)}</b><span>Chrono</span></div>
@@ -1480,6 +1526,12 @@
     const r = session.round;
     const msg = $('companion-msg'); if(msg) msg.textContent = r.quip;
     const cv = $('combo-val'); if(cv) cv.textContent = `×${Math.max(1, session.combo)}`;
+    const nextStep = FEVER_STEPS.find(step => session.combo < step.combo);
+    const feverLabel = $('fever-label');
+    if(feverLabel) feverLabel.textContent = nextStep ? `Combo ×${Math.max(1, session.combo)} · bonus à ×${nextStep.combo}` : `Combo ×${session.combo} · Pip est en feu`;
+    const feverFill = $('fever-fill');
+    if(feverFill) feverFill.style.width = `${nextStep ? Math.min(100, session.combo / nextStep.combo * 100) : 100}%`;
+    document.body.classList.toggle('ts-fever-on', session.combo >= 3);
     const btn = $('btn-pip-play'); if(btn) btn.innerHTML = ART.pipPeek(r.mood);
   }
 
@@ -1751,9 +1803,21 @@
         spawnBurstAt(px, py, session.mode.color, 12);
       }
       session.combo++; session.bestCombo = Math.max(session.bestCombo, session.combo);
-      if(session.combo >= 3){ r.mood = 'hype'; r.quip = `Combo ×${session.combo}. Propre.`; popToast(`COMBO ×${session.combo}`, false, boardEl); }
-      else { r.mood = 'win'; r.quip = pick(PIP_GOOD); popToast('CLIP', false, boardEl); }
       const placedCount = pz.pieces.filter(p => p.placed).length;
+      const feverStep = FEVER_STEPS.find(step => step.combo === session.combo && !(r.feverClaimed || []).includes(step.combo));
+      if(feverStep){
+        r.feverClaimed = [...(r.feverClaimed || []), feverStep.combo];
+        const bonus = feverStep.points * (session.mode.id === 'expert' ? 2 : 1);
+        r.mood = 'hype'; r.quip = `${feverStep.label} ! Combo ×${session.combo}, Pip te rend des points.`;
+        if(A.playFever) A.playFever(session.combo);
+        setTimeout(() => awardPoints(bonus, feverStep.label, boardEl), 120);
+        if(session.mode.id === 'sprint') setTimeout(() => addSprintTime(2, 'COMBO', boardEl), 360);
+      } else if(placedCount === pz.pieces.length - 1){
+        r.mood = 'hype'; r.quip = 'Plus qu’une pièce. Respire, vise, claque.'; popToast('PLUS QU’UNE', false, boardEl);
+      } else if(placedCount === getFlairMinPieces(session.mode.id) && !r.flairAnnounced && placedCount < pz.pieces.length){
+        r.flairAnnounced = true; r.mood = 'wink'; r.quip = 'Au flair débloqué. Tu peux bluffer maintenant.'; popToast('AU FLAIR OUVERT', false, boardEl);
+      } else if(session.combo >= 3){ r.mood = 'hype'; r.quip = `Combo ×${session.combo}. Ne casse pas la chaîne.`; popToast(`COMBO ×${session.combo}`, false, boardEl); }
+      else { r.mood = 'win'; r.quip = pick(PIP_GOOD); popToast('CLIP', false, boardEl); }
       buzz(session.combo >= 3 ? [14, 28, 14] : 14); A.playSnap(placedCount / pz.pieces.length, session.combo);
       if(placedCount === pz.pieces.length){
         const decoyList = pz.decoys || [];
@@ -1897,7 +1961,8 @@
       else if(r.roundLoss <= 20){ r.verdict = 'Bien vu !'; r.seal = 'BRAVO'; r.quip = 'Joli coup d’œil.'; }
       else { r.verdict = 'Dans la boîte.'; r.seal = 'VALIDÉ'; r.quip = 'Un timbre de plus dans le carnet.'; }
       saveStore(); buzz([18, 42, 18, 42, 28]); A.playReveal(r.roundLoss === 0);
-      spawnBurstAt(window.innerWidth * 0.45, window.innerHeight * 0.42, session.mode.color, 26); flashScreen();
+      spawnBurstAt(window.innerWidth * 0.45, window.innerHeight * 0.42, session.mode.color, 42); flashScreen();
+      setTimeout(() => spawnBurstAt(window.innerWidth * 0.62, window.innerHeight * 0.34, '#C9F25A', 24), 180);
     }
     session.results.push({
       flag: r.flag,
@@ -1906,6 +1971,7 @@
       won, early: !r.solved && won, hints: r.hintCount, geoHint: r.geoHintUsed, colorUsed: r.trayColorUsed, sec: r.durationSec
     });
     renderPlay(); if(won) kickBoard('ts-kick');
+    if(won && session.mode.id === 'sprint') setTimeout(() => addSprintTime(r.solved ? 6 : 9, r.solved ? 'DRAPEAU' : 'AU FLAIR', $('board-card')), 260);
     saveResume();
   }
 
@@ -1931,6 +1997,14 @@
     const maxScore = START_POINTS;
     const wonCount = session.results.filter(x => x.won).length;
     const flairCount = session.results.filter(x => x.early).length;
+    const prevBest = m.id === 'sprint' ? (STORE.stats.sprintBest || 0) : (STORE.stats.bestScore || 0);
+    const goalLine = prevBest > 0 && total > prevBest
+      ? `Nouveau record. Pip demande une revanche immédiate.`
+      : prevBest > 0
+        ? `Plus que ${prevBest - total + 1} pts pour battre ton record de ${prevBest}.`
+        : wonCount === session.results.length
+          ? `Série parfaite. La prochaine, Pip corse le bac.`
+          : `Encore une série et Pip oublie les ratés.`;
 
     STORE.stats.played++;
     if(wonCount === session.results.length && wonCount > 0){
@@ -1984,6 +2058,7 @@
             <p class="ts-res-total" id="res-total">0</p>
             <div class="ts-rank-stamp">${esc(getResultRank(m.id, wonCount, session.results.length, maxScore, total))}</div>
             <div class="ts-res-cap">sur ${maxScore}, ${esc(m.title)}</div>
+            <p class="ts-res-goal">${esc(goalLine)}</p>
             <div class="ts-res-receipt">
               <div class="ts-receipt-cell"><b>${wonCount}/${session.results.length}</b><span>Trouvés</span></div>
               <div class="ts-receipt-cell"><b>${totalLost === 0 ? '0' : '-' + totalLost}</b><span>Perdus</span></div>
@@ -1997,7 +2072,7 @@
               <button class="ts-key" id="btn-copy" style="--k:#FAF6EE;--ki:#14171D;height:50px;padding:0 16px">Copier</button>
             </div>
             <div style="display:flex;gap:10px;align-items:center">
-              <button class="ts-key" id="btn-again" style="--k:var(--pm-accent);--ki:var(--pm-accent-ink)">${m.id === 'daily' ? 'Classique' : 'Rejouer'}</button>
+              <button class="ts-cta" id="btn-again" style="--cta-bg:var(--pm-accent);--cta-ink:var(--pm-accent-ink);--cta-dot:#14171D;--cta-sh:#14171D"><span>${m.id === 'daily' ? 'Continuer en Classique' : 'Encore une série'}</span><span class="ts-cta-dot" style="color:var(--pm-lime)">${ART.iconArrow()}</span></button>
               <button class="ts-key" id="btn-back" style="--k:#FAF6EE;--ki:#14171D">Accueil</button>
             </div>
           </section>

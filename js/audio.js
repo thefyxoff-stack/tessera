@@ -168,6 +168,15 @@ window.TESSERA_AUDIO = (function(){
     }
   }
 
+  function playFever(combo){
+    pulse();
+    const lift = Math.min(6, combo || 3) * 28;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      tone(f + lift, 0.18, 'triangle', 0.10, (f + lift) * 1.02, i * 0.055);
+      noise(2200 + i * 260, 5.0, 0.025, 0.045, i * 0.055);
+    });
+  }
+
   function playWrongDrop(){
     pulse();
     noise(420, 2.0, 0.06, 0.11);
@@ -216,7 +225,7 @@ window.TESSERA_AUDIO = (function(){
   return {
     isMuted, toggleMute, setPulseHandler, unlock,
     playHover, playClick, playPaperFlip, playSwoosh, playKeyTick, playBoing,
-    playPick, playRotate, playShuffle, playSnap, playWrongDrop,
+    playPick, playRotate, playShuffle, playSnap, playFever, playWrongDrop,
     playPuzzleComplete, playWrongGuess, playReveal, playGiveUp, playTick
   };
 })();

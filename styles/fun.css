@@ -1,0 +1,145 @@
+/* Tessera prototype fun : garder l'identité, rendre chaque geste plus payant. */
+
+.ts-level-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1.5px dashed rgba(20, 23, 29, .28);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.ts-level-line b { color: var(--coral); white-space: nowrap; }
+.ts-level-line span { opacity: .72; text-align: right; text-transform: none; letter-spacing: 0; }
+
+.ts-fever {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.ts-fever-track {
+  height: 9px;
+  overflow: hidden;
+  border: 1.5px solid #14171D;
+  border-radius: 99px;
+  background: rgba(20, 23, 29, .10);
+}
+.ts-fever-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(-45deg, #C9F25A 0 8px, #9FE870 8px 16px);
+  transition: width .28s cubic-bezier(.2, 1.5, .3, 1);
+}
+body.ts-fever-on .ts-companion-card {
+  box-shadow: 4px 4px 0 #C9F25A, 0 0 0 2px rgba(201, 242, 90, .55);
+}
+body.ts-fever-on .ts-fever-track i {
+  background: repeating-linear-gradient(-45deg, #FF5A36 0 8px, #C9F25A 8px 16px);
+  animation: ts-fever-slide .45s linear infinite;
+}
+@keyframes ts-fever-slide { to { background-position: 22px 0; } }
+
+.ts-card.board-solved { overflow: hidden; }
+.ts-card.board-solved::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -35%;
+  width: 28%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(201, 242, 90, .72), rgba(255, 255, 255, .85), transparent);
+  animation: ts-flag-scan .85s cubic-bezier(.2, .8, .3, 1) both;
+  pointer-events: none;
+}
+@keyframes ts-flag-scan { to { left: 112%; } }
+
+.ts-cta { position: relative; overflow: hidden; }
+.ts-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -45%;
+  width: 34%;
+  transform: skewX(-20deg);
+  background: rgba(255, 255, 255, .34);
+  transition: left .45s ease;
+  pointer-events: none;
+}
+.ts-cta:hover::after { left: 112%; }
+
+.ts-room-card .ts-room-thumb { transition: transform .25s cubic-bezier(.2, 1.5, .3, 1); }
+.ts-room-card:hover .ts-room-title { letter-spacing: .01em; }
+.ts-room-card:active { transform: translate(2px, 3px) rotate(0deg); }
+
+.pz-piece { transition: transform .16s ease, filter .16s ease; }
+@media (hover: hover) {
+  .pz-piece:hover { filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .35)); }
+}
+
+.ts-reveal-name { animation: ts-name-stamp .42s cubic-bezier(.2, 1.7, .3, 1) both; transform-origin: left center; }
+@keyframes ts-name-stamp {
+  0% { transform: scale(1.35) rotate(-3deg); opacity: 0; }
+  62% { transform: scale(.97) rotate(.5deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+.ts-res-goal {
+  max-width: 420px;
+  margin: 2px 0 0;
+  font-family: var(--hand);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.05;
+  transform: rotate(-1.2deg);
+}
+.ts-rank-stamp { animation: ts-name-stamp .5s cubic-bezier(.2, 1.7, .3, 1) .18s both; }
+
+.ts-hud-big.urgent, .ts-clock-box.urgent { animation: ts-urgent-pulse .55s ease-in-out infinite alternate; }
+@keyframes ts-urgent-pulse { from { transform: scale(1); } to { transform: scale(1.06) rotate(-1deg); } }
+
+.ts-pop-toast { font-size: clamp(17px, 2.4vw, 25px); }
+
+@media (max-width: 768px) {
+  .ts-level-line { display: none; }
+  .ts-companion-stats { display: none; }
+  .ts-fever { font-size: 8.5px; gap: 6px; }
+  .ts-fever-track { height: 7px; }
+  .ts-companion-card { gap: 4px; }
+  .ts-res-goal { font-size: 22px; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-card.board-solved::after,
+  body.ts-fever-on .ts-fever-track i,
+  .ts-hud-big.urgent,
+  .ts-clock-box.urgent { animation: none !important; }
+  .ts-cta::after { display: none; }
+}
+
+@media (max-width: 768px) {
+  /* Le fun ne doit jamais manger le plateau. */
+  .ts-game-layout { gap: 4px; }
+  .ts-game-hud { padding: 4px 6px; gap: 3px; }
+  .ts-tray-wrap { padding-bottom: 4px; }
+  .ts-tray-head { min-height: 30px; }
+  .ts-game-side { gap: 3px; }
+  .ts-score-plaque { min-height: 32px; padding: 2px 8px; }
+  .ts-hook { font-size: 17px; }
+  .ts-score-stub b { font-size: 20px; }
+  .ts-answer-card { padding: 4px 7px; }
+  .ts-input, .ts-submit-btn { height: 40px; min-height: 40px; }
+  .ts-submit-btn { width: 40px; min-width: 40px; }
+  .ts-companion-card { padding: 5px 8px; }
+  .ts-companion-msg { font-size: 11px; line-height: 1.12; }
+}
+@media (max-width: 768px) {
+  .ts-companion-mascot { width: 34px; min-height: 34px; }
+  .ts-fever-track { height: 6px; }
+}
