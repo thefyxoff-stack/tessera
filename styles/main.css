@@ -2121,3 +2121,95 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--cobalt); ou
   .ts-presence-dot::after { animation: none; opacity: 0; }
   .ts-presence-pill.ts-presence-pop { animation: none; }
 }
+
+/* ================================================================
+   RÉÉQUILIBRAGE MOBILE — le plateau d'abord
+   Le plateau garde un vrai volume lisible d'une manche à l'autre.
+   Le bac ne grandit plus en rangées quand les pièces se multiplient,
+   et les zones autour se resserrent avant lui. Mobile uniquement.
+   ================================================================ */
+@media (max-width: 768px) {
+  .ts-play-shell .ts-topbar { min-height: calc(48px + env(safe-area-inset-top)); }
+  .ts-game-layout { gap: 5px; padding: 5px 7px calc(5px + env(safe-area-inset-bottom)); }
+
+  .ts-game-hud { flex-direction: column; align-items: stretch; gap: 4px; padding: 5px 6px; }
+  .ts-hud-left { flex: none; gap: 6px; }
+  .ts-hud-seg { display: block; flex: 1 1 auto; min-width: 44px; }
+  .ts-edition-strip { flex-wrap: nowrap; max-width: none; }
+  .ts-ed-pill { padding: 2px 4px; font-size: 8px; }
+  .ts-segments { padding: 2px; gap: 2px; }
+  .ts-seg { height: 5px; }
+  .ts-tools.row { flex: none; gap: 4px; }
+  .ts-tool-key { height: 38px; min-height: 38px; padding: 2px; }
+
+  .ts-board-zone { flex: 1 1 auto; min-height: 0; }
+  .ts-board-frame { padding: 5px; }
+  .ts-masthead {
+    flex-wrap: nowrap; white-space: nowrap; overflow: hidden;
+    font-size: 7.5px; letter-spacing: 0.04em; gap: 6px;
+    margin-bottom: 3px; padding-bottom: 3px;
+  }
+  .ts-masthead > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ts-masthead > span:last-child { flex: none; }
+
+  .ts-tray-wrap { padding: 5px 7px 6px; }
+  .ts-tray-head { min-height: 32px; margin-bottom: 2px; padding-bottom: 3px; }
+  .ts-shuffle-btn { min-height: 32px; padding: 0 10px; }
+  .ts-tray {
+    display: grid;
+    grid-template-columns: repeat(var(--tray-cols, 8), minmax(0, 1fr));
+    gap: 2px 3px; margin-top: 0; align-items: center; justify-items: stretch;
+  }
+  .pz-piece {
+    width: 100%; min-width: 0; min-height: 38px; margin: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .pz-piece canvas { max-width: 100%; }
+
+  .ts-game-side { gap: 4px; }
+  .ts-score-plaque { min-height: 34px; padding: 3px 9px; }
+  .ts-hook { font-size: 18px; }
+  .ts-score-stub { flex-direction: row; align-items: baseline; gap: 5px; padding: 2px 8px; }
+  .ts-score-stub b { font-size: 22px; }
+  .ts-answer-card { padding: 5px 8px; gap: 3px; }
+  .ts-input { height: 42px; min-height: 42px; }
+  .ts-submit-btn { width: 42px; height: 42px; min-width: 42px; }
+  .ts-companion-mascot { width: 36px; min-height: 36px; }
+  .ts-companion-card { padding: 5px 8px; }
+  .ts-companion-msg { font-size: 11px; line-height: 1.15; }
+}
+
+/* Écrans hauts : le plateau est déjà en pleine largeur, on rend du
+   confort aux boutons et au bac au lieu de laisser du vide. */
+@media (max-width: 768px) and (min-height: 810px) {
+  .ts-tool-key { height: 44px; min-height: 44px; }
+  .pz-piece { min-height: 44px; }
+  .ts-score-plaque { min-height: 44px; }
+  .ts-input { height: 48px; min-height: 48px; }
+  .ts-submit-btn { width: 48px; height: 48px; min-width: 48px; }
+  .ts-companion-mascot { width: 48px; min-height: 48px; }
+}
+
+/* Petites hauteurs : on serre tout le reste, Pip et le titre du cadre
+   s'effacent, le plateau reste la pièce principale. */
+@media (max-width: 768px) and (max-height: 640px) {
+  .ts-play-shell .ts-topbar { min-height: calc(46px + env(safe-area-inset-top)); }
+  .ts-game-layout { gap: 4px; padding-top: 4px; }
+  .ts-game-hud { gap: 3px; padding: 4px 5px; }
+  .ts-tool-key { height: 36px; min-height: 36px; }
+  .ts-masthead, .ts-checkers { display: none; }
+  .ts-tray-head { min-height: 30px; }
+  .ts-shuffle-btn { min-height: 30px; }
+  .pz-piece { min-height: 36px; }
+  .ts-score-plaque { min-height: 30px; padding: 2px 8px; }
+  .ts-hook { font-size: 15px; }
+  .ts-score-stub b { font-size: 19px; }
+  .ts-input { height: 42px; min-height: 42px; }
+  .ts-submit-btn { width: 42px; height: 42px; min-width: 42px; }
+  .ts-companion { display: none; }
+}
+@media (max-width: 360px) {
+  .ts-game-layout { padding-left: 5px; padding-right: 5px; }
+  .pz-piece { min-height: 36px; }
+  .ts-tool-key { font-size: 8px; }
+}

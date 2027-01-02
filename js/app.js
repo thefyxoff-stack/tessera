@@ -349,8 +349,10 @@
     const zw = zone.clientWidth, zh = zone.clientHeight;
     if(zw < 80 || zh < 60) return;
     const chrome = frame.querySelector('.ts-masthead, .ts-checkers');
-    const chromeH = chrome ? chrome.offsetHeight + 6 : 0;
-    const pad = 12;
+    /* Le titre du cadre ne doit jamais manger le plateau : même s'il se
+       replie sur un cadre encore étroit, on ne réserve qu'une ligne. */
+    const chromeH = chrome ? Math.min(chrome.offsetHeight, 18) + 6 : 0;
+    const pad = 10;
     const byW = zw - 4;
     const byH = Math.max(120, (zh - chromeH - pad) * 1.5);
     const w = Math.floor(Math.min(byW, byH));
@@ -1488,6 +1490,20 @@
     const unitW = pz.allowRotate ? Math.max(sample.canvas.width, sample.canvas.height) : sample.canvas.width;
     const unitH = pz.allowRotate ? Math.max(sample.canvas.width, sample.canvas.height) : sample.canvas.height;
     const availW = (tray.clientWidth && tray.clientWidth > 120) ? tray.clientWidth : Math.min(window.innerWidth * 0.90, 1180);
+    if(isMobile()){
+      /* Le bac garde une hauteur stable d'une manche à l'autre : deux
+         rangées sur les écrans courants, trois seulement quand la hauteur
+         laisse déjà le plateau en pleine largeur. Sans ça, chaque manche
+         plus fournie volait des pixels au plateau. */
+      const vh = frozenVh || window.innerHeight;
+      const rows = count > 12 && vh >= 810 ? 3 : 2;
+      const cols = Math.ceil(count / rows);
+      tray.style.setProperty('--tray-cols', String(cols));
+      const cellW = availW / cols;
+      const trayBudget = Math.max(116, Math.min(188, vh * 0.20));
+      const cellH = Math.max(36, (trayBudget - 42) / rows);
+      return Math.max(0.06, Math.min(0.24, (cellW - 5) / unitW, cellH / unitH));
+    }
     const rows = window.innerWidth >= 960 ? 1 : (count <= 4 ? 1 : 2);
     const cols = Math.ceil(count / rows);
     const vh = frozenVh || window.innerHeight;
