@@ -85,36 +85,36 @@
   ];
 
   const CONFUSION_JOKES = {
-    'MC|ID': 'Aïe, classique ! Monaco vs Indonésie.',
-    'ID|MC': 'Le piège éternel : Indonésie vs Monaco.',
-    'PL|MC': 'Pologne et Monaco, même combat.',
-    'MC|PL': 'À l’envers ! Ici c’est Monaco.',
-    'PL|ID': 'Aïe, classique ! Rouge en bas = Pologne, en haut = Indonésie.',
-    'ID|PL': 'Le rouge est en haut ici, l’ami !',
-    'RO|TD': 'Roumanie ou Tchad ? Même les diplomates hésitent.',
-    'TD|RO': 'Tchad et Roumanie : le duel des sosies.',
-    'RO|MD': 'Roumanie ou Moldavie ? Regarde l’aigle central !',
-    'MD|RO': 'Mêmes bandes, juste un blason de différence.',
-    'CU|PR': 'Cuba ou Porto Rico : bleu et rouge inversés !',
-    'PR|CU': 'Exactement le même motif, à l’envers.',
-    'BG|RU': 'Bulgarie ou Russie ? C’est la bande du milieu qui trahit.',
-    'RU|BG': 'Vert pour la Bulgarie, bleu pour la Russie.',
-    'GA|SL': 'Gabon ou Sierra Leone : jaune ou blanc au milieu.',
-    'SL|GA': 'La bande centrale change tout entre les deux.',
-    'CO|EC': 'Colombie ou Équateur : regarde s’il y a un blason.',
-    'EC|CO': 'Presque ! Même trio, juste l’écu qui manque.',
-    'QA|BH': 'Qatar ou Bahreïn : compte les dents (9 contre 5).',
-    'BH|QA': 'Celle-là se joue à la scie : 5 dents ou 9 dents ?',
-    'AU|NZ': 'Ouh, les Kiwis vont pas aimer cette confusion.',
-    'NZ|AU': 'Les kangourous viennent de porter plainte.',
-    'IE|CI': 'Irlande ou Côte d’Ivoire : regarde le mât !',
-    'CI|IE': 'Orange à gauche ou à droite ? Gros classique.',
-    'ML|GN': 'Mali ou Guinée : le miroir infernal.',
-    'GN|ML': 'Fais tourner dans ta tête, ça se joue à gauche/droite.',
-    'NL|LU': 'Pays-Bas ou Luxembourg : juste un poil de bleu !',
-    'LU|NL': 'Nuance de bleu ultra-serrée, respect.',
-    'HT|LI': 'Haïti ou Liechtenstein : ils ont eu la même surprise aux JO de 1936 !',
-    'LI|HT': 'La couronne dorée change tout entre les deux.'
+    'MC|ID': 'Classique. Regarde quelle bande est en haut.',
+    'ID|MC': 'Classique. Regarde quelle bande est en haut.',
+    'PL|MC': 'Presque. L’ordre des bandes compte.',
+    'MC|PL': 'À l’envers. Vérifie le haut et le bas.',
+    'PL|ID': 'Le rouge en haut ou en bas, tout se joue là.',
+    'ID|PL': 'Le rouge en haut ou en bas, tout se joue là.',
+    'RO|TD': 'Sosies. Cherche un détail au centre.',
+    'TD|RO': 'Sosies. Cherche un détail au centre.',
+    'RO|MD': 'Mêmes bandes. Regarde le centre.',
+    'MD|RO': 'Mêmes bandes. Regarde le centre.',
+    'CU|PR': 'Même motif, couleurs à comparer.',
+    'PR|CU': 'Même motif, couleurs à comparer.',
+    'BG|RU': 'La bande du milieu trahit.',
+    'RU|BG': 'La bande du milieu trahit.',
+    'GA|SL': 'La bande centrale change tout.',
+    'SL|GA': 'La bande centrale change tout.',
+    'CO|EC': 'Regarde s’il y a un blason.',
+    'EC|CO': 'Regarde s’il y a un blason.',
+    'QA|BH': 'Compte les dents.',
+    'BH|QA': 'Compte les dents.',
+    'AU|NZ': 'Les étoiles ne racontent pas la même histoire.',
+    'NZ|AU': 'Les étoiles ne racontent pas la même histoire.',
+    'IE|CI': 'Regarde le côté du mât.',
+    'CI|IE': 'Regarde le côté du mât.',
+    'ML|GN': 'Le miroir infernal. Vérifie gauche et droite.',
+    'GN|ML': 'Le miroir infernal. Vérifie gauche et droite.',
+    'NL|LU': 'Une nuance de bleu se cache là.',
+    'LU|NL': 'Une nuance de bleu se cache là.',
+    'HT|LI': 'Cherche le petit détail central.',
+    'LI|HT': 'Cherche le petit détail central.'
   };
 
   const START_POINTS = 500;
@@ -378,6 +378,21 @@
   }
 
   function $(id){ return document.getElementById(id); }
+  function safeDecoyLabel(piece){
+    if(!piece) return 'un intrus';
+    if(piece.isForged){
+      if(piece.decoyStamp === 'DÉCALÉ') return 'une variante décalée';
+      if(piece.decoyStamp === 'MIROIR') return 'une variante en miroir';
+      if(piece.decoyStamp === 'INVERSÉ') return 'une variante aux couleurs inversées';
+      return 'une variante sabotée';
+    }
+    return 'une pièce d’un autre drapeau';
+  }
+  function scrubPreRevealText(text, flag){
+    const t = String(text || '');
+    if(flag && flag.name && t.toLocaleLowerCase('fr').includes(flag.name.toLocaleLowerCase('fr'))) return '';
+    return t;
+  }
   function esc(str){ return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s])); }
   function logoHtml(){ return `${ART.logoMark()}<span class="ts-logo-text">TESSERA</span>`; }
   function marqueeHtml(items){
@@ -753,7 +768,7 @@
 
               <div class="ts-footer-bottom">
                 <span>Tessera, ${F.ALL.length} drapeaux dessinés sur canvas. Pas de pub, pas de compte. Présence anonyme, aucun suivi.</span>
-                <span>© Fyx — Créé par <strong>Fyx</strong></span>
+                <span>© Fyx, créé par <strong>Fyx</strong></span>
                 <button type="button" class="ts-back-top" id="btn-back-top">${ART.iconDown()}<span>Remonter</span></button>
               </div>
             </div>
@@ -1181,8 +1196,8 @@
         roundLoss: savedRound.roundLoss || 0, timeLoss: savedRound.timeLoss || 0, triesUsed: savedRound.triesUsed || 0,
         hintCount: savedRound.hintCount || 0, geoHintUsed: !!savedRound.geoHintUsed, trayColorUsed: !!savedRound.trayColorUsed,
         wrongDrops: savedRound.wrongDrops || 0, decoysCaught: savedRound.decoysCaught || 0,
-        selectedId: savedRound.selectedId, statusMsg: savedRound.statusMsg || '', verdict: savedRound.verdict || '',
-        seal: savedRound.seal || '', won: !!savedRound.won, quip: savedRound.quip || r.quip, mood: savedRound.mood || 'idle',
+        selectedId: savedRound.selectedId, statusMsg: savedRound.revealed ? (savedRound.statusMsg || '') : scrubPreRevealText(savedRound.statusMsg, flag), verdict: savedRound.verdict || '',
+        seal: savedRound.seal || '', won: !!savedRound.won, quip: (savedRound.revealed ? savedRound.quip : scrubPreRevealText(savedRound.quip, flag)) || r.quip, mood: savedRound.mood || 'idle',
         startedAt: Date.now() - (savedRound.ageSec || 0) * 1000
       });
       session.resumeRound = null;
@@ -1249,7 +1264,7 @@
   function buildTrayBlock(r, placedCount, totalCount){
     if(r.revealed) return '';
     const activeTotal = r.puzzle.trayOrder.filter(p => !p.placed && !p.eliminated).length;
-    const decoyNames = (r.puzzle.decoys || []).map(d => d.decoyName).join(', ');
+    const decoyCount = (r.puzzle.decoys || []).length;
     return `
       <div class="ts-tray-wrap ${r.trayColorUsed ? 'tray-color-on' : ''}">
         <div class="ts-tray-head">
@@ -1259,7 +1274,7 @@
             ${!r.solved ? `<span class="ts-tray-tip">${r.trayColorUsed ? '' : 'couleur révélée sur le plateau / '}${r.puzzle.allowRotate ? 'glisse, clic ou [R]' : 'glisse ou clique'}</span>` : ''}
           </div>
         </div>
-        ${r.solved ? `<div class="ts-tray-done">${ART.iconCheck()}<span>Complet${decoyNames ? ` (écartées : ${esc(decoyNames)})` : ''}. Balance le pays.</span></div>` : `<div class="ts-tray" id="piece-tray"></div>`}
+        ${r.solved ? `<div class="ts-tray-done">${ART.iconCheck()}<span>Complet${decoyCount ? ', intrus écartés' : ''}. Balance le pays.</span></div>` : `<div class="ts-tray" id="piece-tray"></div>`}
       </div>
     `;
   }
@@ -1519,7 +1534,7 @@
       btn.style.setProperty('--scatter', (piece.scatterDeg || 0) + 'deg');
       btn.disabled = !!piece.eliminated;
       btn.title = piece.eliminated
-        ? `Fausse pièce (${piece.decoyName})`
+        ? `Fausse pièce écartée : ${safeDecoyLabel(piece)}`
         : (pz.allowRotate ? 'Glisser sur le plateau (clic droit pour tourner)' : 'Glisser ou cliquer pour placer');
 
       const pc = document.createElement('canvas'); pc.width = piece.canvas.width; pc.height = piece.canvas.height;
@@ -1696,9 +1711,9 @@
       buzz([22, 36, 22]); A.playWrongDrop(); kickBoard('ts-shake-board');
       r.mood = 'wink';
       r.quip = piece.isForged
-        ? `Piège ! Cette pièce était sabotée : ${piece.decoyName}.`
-        : `Piège ! Un bout de ${piece.decoyName} s’était glissé dans le bac.`;
-      r.statusMsg = `${piece.decoyStamp || 'INTRUS'} écartée (${piece.decoyName}, -${PENALTY.decoyDrop} pts)`;
+        ? `Piège ! C’était ${safeDecoyLabel(piece)}.`
+        : `Piège ! ${safeDecoyLabel(piece)} s’était glissée dans le bac.`;
+      r.statusMsg = `${piece.decoyStamp || 'INTRUS'} écartée (-${PENALTY.decoyDrop} pts)`;
       popToast(`${piece.decoyStamp || 'INTRUS'} -${PENALTY.decoyDrop}`, true, boardEl);
       updatePlayInPlace(); return;
     }
@@ -1729,7 +1744,7 @@
         decoyList.forEach(d => { d.eliminated = true; });
         r.solved = true; r.mood = 'hype';
         r.quip = decoyList.length
-          ? `Bouclé ! Les intrus : ${decoyList.map(d => d.decoyName).join(', ')}. Balance le pays.`
+          ? 'Bouclé ! Les intrus sont écartés. Balance le pays.'
           : 'Bouclé. Balance le pays.';
         r.statusMsg = 'Tape le pays, 3 essais';
         A.playPuzzleComplete();

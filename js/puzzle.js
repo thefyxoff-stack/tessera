@@ -478,7 +478,7 @@ window.TESSERA_PUZZLE = (function(){
       dx.restore();
 
       return {
-        id: `decoy_${idx}`, isDecoy: true, decoyName: `${flag.name} (${label})`, decoyCode: flag.code,
+        id: `decoy_${idx}`, isDecoy: true, decoyName: `une variante ${label}`, decoyCode: flag.code,
         decoyStamp: stamp, isForged: true,
         row: -1, col: -1, top: src.top, right: src.right, bottom: src.bottom, left: src.left,
         canvas: dc, rot: allowRotate ? (rng() < 0.75 ? 1 + ((rng() * 3) | 0) : 0) : 0,
@@ -526,7 +526,7 @@ window.TESSERA_PUZZLE = (function(){
           dx.restore();
 
           decoys.push({
-            id: `decoy_${decoys.length}`, isDecoy: true, decoyName: df.name, decoyCode: df.code,
+            id: `decoy_${decoys.length}`, isDecoy: true, decoyName: 'une pièce d’un autre drapeau', decoyCode: df.code,
             decoyStamp: 'INTRUS', isForged: false,
             row: -1, col: -1, top: src.top, right: src.right, bottom: src.bottom, left: src.left,
             canvas: dc, rot: allowRotate ? (rng() < 0.75 ? 1 + ((rng() * 3) | 0) : 0) : 0,
