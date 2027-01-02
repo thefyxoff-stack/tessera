@@ -1,3 +1,173 @@
+/* Polices auto-hébergées : aucun appel à Google Fonts, voir assets/fonts/. */
+/* Anton 400 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/anton-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Anton 400 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/anton-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bricolage Grotesque 500 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-variable-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Bricolage Grotesque 500 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bricolage Grotesque 700 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-variable-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Bricolage Grotesque 700 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bricolage Grotesque 800 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-variable-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Bricolage Grotesque 800 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Caveat 600 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/caveat-variable-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Caveat 600 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/caveat-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Caveat 700 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/caveat-variable-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Caveat 700 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/caveat-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 500 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 500 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 600 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 600 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 700 — latin-ext, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 700 — latin, auto-hébergée (licence OFL) */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* === TESSERA // LIGNE CLAIRE UNIFIÉE, MENU DÉFILANT CONTINU & 4 ARCHITECTURES DE SALLES === */
 :root {
   --ink: #14171D;
@@ -1425,4 +1595,529 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--cobalt); ou
   .ts-scan { width: 4px; box-shadow: 0 0 12px 5px rgba(201, 242, 90, 0.55); }
   .ts-tray-done { padding: 8px 6px; font-size: 16px; gap: 4px; }
   .ts-tool-key.giveup { height: 26px; font-size: 8px; padding: 0; }
+}
+/* ================================================================
+   TESSERA MOBILE 2027-01-02 — lots A à E
+   Papier, cutter, scotch, tampon. PC gelé : tout ce qui suit est
+   enfermé dans mobile / tactile / reduced-motion.
+   ================================================================ */
+:root { --ts-vh: 100dvh; --ts-kb: 0px; --ts-board-w: 100%; }
+.ts-resume-banner { display: none; }
+
+/* Hover collé au tactile : neutralisé dès qu'il n'y a pas de vrai survol */
+@media (hover: none), (pointer: coarse) {
+  .ts-logo-btn:hover .ts-logo-mark, .ts-key:hover, .ts-cta:hover, .ts-cta:hover .ts-cta-dot,
+  .ts-km-ticket:hover, .ts-letter:hover, .ts-spec-btn:hover, .ts-demo-tile:hover,
+  .ts-region-tab:hover, .ts-room-card:hover, .ts-room-card:hover .ts-room-arrow,
+  .ts-room-card:hover .ts-room-thumb, .ts-footer-room-btn:hover, .ts-shuffle-btn:hover,
+  .pz-piece:hover, .pz-piece.decoy-elim:hover, .ts-tool-key:hover, .ts-chip:hover,
+  .ts-submit-btn:hover:not(:disabled), .ts-sheet-close:hover, .ts-ticket:hover,
+  .ts-back-top:hover, .ts-scroll-link:hover {
+    transform: none; box-shadow: inherit;
+  }
+  .ts-room-card { transform: rotate(var(--tilt, 0deg)); }
+  .pz-piece { transform: rotate(var(--scatter, 0deg)); }
+  .pz-piece.selected { transform: rotate(0deg) translateY(-3px) scale(1.08); }
+  .ts-spec-btn { transform: rotate(var(--r, 0deg)); }
+  button, a, input, textarea, select { touch-action: manipulation; }
+  .pz-piece, .ts-card canvas#board-cv, .ts-demo-tile { touch-action: none; }
+}
+
+@media (max-width: 768px) {
+  html, body { overflow-x: clip; max-width: 100%; }
+  body { overscroll-behavior-y: auto; }
+  body.ts-playing { overflow: hidden; height: var(--ts-vh); position: fixed; inset: 0; width: 100%; }
+  img, canvas, svg { max-width: 100%; }
+  button, input, textarea, select { font-size: 16px; }
+  .ts-input, .ts-sheet-text { font-size: 16px !important; }
+  .ts-input::placeholder { font-size: 14px; }
+
+  /* ---------- Accueil : premier écran utile ---------- */
+  .ts-topbar { height: 52px; min-height: 52px; padding: 0 10px; gap: 6px; }
+  .ts-logo-btn { min-height: 44px; padding: 4px; }
+  .ts-key { height: 44px; min-height: 44px; padding: 0 11px; font-size: 10px; }
+  .ts-key.sq { width: 44px; min-width: 44px; }
+  .ts-hero { min-height: 0; padding: 14px 0 18px; }
+  .ts-hero-grid { gap: 14px; }
+  .ts-hero-copy { gap: 9px; }
+  .ts-hero-stamp-tag { font-size: 9.5px; padding: 4px 9px; }
+  .ts-hero-title { font-size: clamp(52px, 17vw, 76px); line-height: .88; }
+  .ts-letter { display: inline-block; cursor: pointer; }
+  .ts-hero-title.ts-letters-seen .ts-letter { animation: none; }
+  .ts-letter.ts-letter-tap { animation: ts-letter-tap .34s cubic-bezier(.2,1.8,.3,1); color: var(--coral); }
+  @keyframes ts-letter-tap { 0%{transform:none} 38%{transform:translateY(-10px) rotate(-5deg)} 100%{transform:none} }
+  .ts-hero-sub { font-size: clamp(19px, 5.4vw, 24px); line-height: 1.12; }
+  .ts-hero-desc { font-size: 13.5px; line-height: 1.42; }
+  .ts-hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
+  .ts-cta { min-height: 52px; font-size: 14px; padding-left: 16px; }
+  .ts-cta-dot { width: 36px; height: 36px; }
+  .ts-scroll-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 2px dashed var(--ink); border-radius: 7px; background: var(--paper); font-size: 11px; }
+  .ts-hero-note-row { padding-left: 2px; }
+  .ts-hand-note { font-size: 18px; }
+  .ts-resume-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    min-height: 52px; padding: 8px 12px; border: 2.5px solid var(--ink); border-radius: 8px;
+    background: var(--lime); color: var(--ink); box-shadow: 4px 4px 0 var(--cobalt);
+    font-weight: 800; font-size: 13px; text-align: left; transform: rotate(-.6deg); }
+  .ts-resume-banner small { display: block; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; }
+  .ts-hero-stage-card { margin-top: 2px; }
+  .ts-hero-dock { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 0 4px; }
+  .ts-hero-bubble { font-size: 12px; margin-bottom: 10px; max-width: 68%; }
+  .ts-pip-dock-btn { width: 92px; min-height: 44px; }
+  .ts-hero-deck { padding: 10px 10px 9px; }
+  .ts-specimen-fan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .ts-spec-btn { max-width: none; min-height: 44px; padding: 4px; }
+  .ts-spec-btn canvas { width: 100% !important; height: auto !important; aspect-ratio: 3/2; }
+  .ts-spec-btn.ts-spec-flip { animation: ts-paper-flip .42s cubic-bezier(.2,1.4,.3,1); }
+  @keyframes ts-paper-flip { 0%{transform:rotate(var(--r,0deg)) rotateY(0)} 48%{transform:rotate(0deg) rotateY(82deg) scale(1.04)} 100%{transform:rotate(var(--r,0deg)) rotateY(0)} }
+  .ts-spec-label { font-size: 9px; }
+  .ts-marquee { height: 34px; }
+
+  /* ---------- Sections : empilées, aucun swipe caché ---------- */
+  .ts-band { padding: 26px 0; }
+  .ts-story-grid, .ts-spread-grid { display: grid; grid-template-columns: 1fr; gap: 14px; overflow: visible; padding-bottom: 0; }
+  .ts-story-grid > *, .ts-spread-grid > * { width: auto; flex: none; }
+  .ts-story-panel { padding: 15px; }
+  .ts-demo-box { padding: 14px 12px; gap: 14px; }
+  .ts-demo-board { width: 100%; max-width: 430px; margin: 0 auto; }
+  .ts-demo-tile { min-height: 64px; }
+  .ts-demo-tile.locked { transform: scale(.96) rotate(-1deg); }
+  .ts-demo-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ts-demo-meta .ts-key { flex: 1 1 140px; justify-content: center; }
+  .ts-regions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .ts-region-tab { min-height: 44px; padding: 0 13px; }
+  .ts-rooms-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+  .ts-room-card { width: 100%; min-height: 44px; text-align: left; }
+  .ts-room-card:active { transform: translate(2px,2px) rotate(0deg); box-shadow: 3px 4px 0 var(--rc-sh, var(--ink)); }
+  .ts-room-body { grid-template-columns: 1fr auto; }
+  .ts-room-thumb { width: 104px; }
+  .ts-kiosque-mini { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .ts-km-ticket { min-height: 58px; }
+  .ts-stamp-wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .ts-stamp-wall canvas, .ts-stamp-empty { width: 100%; height: auto; aspect-ratio: 3/2; }
+  .ts-footer-room-btn { min-height: 48px; }
+  .ts-footer-links button, .ts-footer-links a { min-height: 44px; display: flex; align-items: center; }
+  .ts-back-top { min-height: 44px; justify-content: center; }
+  .ts-footer-pip button { width: 92px; min-height: 44px; }
+
+  /* ---------- Partie : une hauteur, un écran, zéro scroll ---------- */
+  .ts-play-shell { height: var(--ts-vh); min-height: var(--ts-vh); max-height: var(--ts-vh);
+    overflow: hidden; display: flex; flex-direction: column; }
+  .ts-play-shell .ts-topbar { position: relative; flex: none; }
+  .ts-mode-badge, .ts-clock-box { height: 36px; padding: 0 8px; font-size: 10px; }
+  .ts-squares { gap: 3px; } .ts-sq { width: 9px; height: 9px; }
+  .ts-game-layout { flex: 1 1 auto; min-height: 0; height: auto; display: flex; flex-direction: column;
+    gap: 6px; padding: 6px 7px calc(6px + env(safe-area-inset-bottom)); overflow: hidden; }
+  .ts-game-hud { order: 1; flex: none; display: flex; flex-direction: column; align-items: stretch;
+    gap: 6px; padding: 6px 7px; border-radius: 8px; box-shadow: 3px 3px 0 var(--pm-shadow); }
+  .ts-hud-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: nowrap; }
+  .ts-hud-seg { flex: 1 1 auto; width: auto; min-width: 54px; }
+  .ts-hud-big { font-size: 22px; }
+  .ts-hud-kicker { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ts-edition-strip { flex-wrap: nowrap; gap: 3px; overflow: hidden; }
+  .ts-ed-pill { padding: 3px 5px; font-size: 8.5px; white-space: nowrap; }
+  .ts-tools.row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; flex-wrap: nowrap; }
+  .ts-tool-key { height: 44px; min-height: 44px; min-width: 0; padding: 0 4px; justify-content: center;
+    gap: 3px; font-size: 9px; border-radius: 6px; }
+  .ts-tool-key span.lbl { gap: 3px; min-width: 0; }
+  .ts-tool-key em { font-size: 8px; padding: 1px 3px; }
+  .ts-tool-key:active:not(:disabled) { transform: translate(1px,2px); box-shadow: 1px 1px 0 rgba(0,0,0,.42); }
+  .ts-tool-key:disabled { opacity: .62; filter: none; background-image: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(20,23,29,.09) 6px 8px); }
+
+  .ts-game-mid { display: contents; }
+  .ts-board-zone { order: 2; flex: 1 1 auto; min-height: 0; width: 100%; display: flex;
+    align-items: center; justify-content: center; overflow: visible; }
+  .ts-board-frame { width: var(--ts-board-w) !important; max-width: 100%; padding: 5px;
+    border-radius: 8px; box-shadow: 4px 4px 0 var(--pm-shadow); }
+  .ts-board-frame.classic-ruler { padding-left: 10px; padding-top: 9px; }
+  .ts-card { width: 100%; max-width: none; aspect-ratio: 3/2; margin: 0; }
+  .ts-masthead { font-size: 8px; margin-bottom: 3px; padding-bottom: 3px; }
+  .ts-checkers { height: 6px; margin-bottom: 3px; background-size: 8px 8px; }
+  .ts-board-enter { animation: ts-planche-pose .46s cubic-bezier(.2,1.45,.3,1) both; }
+  @keyframes ts-planche-pose { 0%{transform:translateY(-16px) rotate(-1.6deg) scale(.97);opacity:.4}
+    62%{transform:translateY(3px) rotate(.5deg) scale(1.008);opacity:1} 100%{transform:none;opacity:1} }
+
+  .ts-tray-wrap { order: 3; flex: none; padding: 5px 7px 7px; border-radius: 8px; box-shadow: 3px 3px 0 var(--pm-shadow); }
+  .ts-tray-head { flex-wrap: nowrap; gap: 6px; margin-bottom: 4px; padding-bottom: 4px; }
+  .ts-tray-label { font-size: 9.5px; padding: 3px 7px; white-space: nowrap; }
+  .ts-tray-tip { display: none; }
+  .ts-shuffle-btn { min-height: 44px; padding: 0 12px; font-size: 10px; }
+  .ts-tray { gap: 3px 5px; min-height: 0; align-content: center; }
+  .pz-piece { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .pz-piece canvas { width: auto; height: auto; }
+  .pz-piece.ts-piece-enter { animation: ts-piece-tombe .38s cubic-bezier(.2,1.55,.3,1) calc(var(--pi,0) * 34ms) backwards; }
+  @keyframes ts-piece-tombe { 0%{transform:translateY(-22px) rotate(calc(var(--scatter,0deg) + 9deg)) scale(.9);opacity:0}
+    68%{transform:translateY(3px) rotate(var(--scatter,0deg)) scale(1.03);opacity:1}
+    100%{transform:rotate(var(--scatter,0deg));opacity:1} }
+  body.ts-dragging .pz-piece { opacity: .48; }
+  body.ts-dragging .pz-piece.ts-drag-source { opacity: .22; }
+  .pz-drag-ghost { transform: translate(-50%,-50%) rotate(var(--drag-rot,0deg)) scale(1.08);
+    filter: grayscale(1) sepia(.14) contrast(1.06) drop-shadow(0 18px 14px rgba(0,0,0,.48));
+    will-change: left, top, transform; }
+  .pz-drag-ghost.tray-color-on { filter: drop-shadow(0 18px 14px rgba(0,0,0,.48)); }
+  .pz-drag-ghost.ts-ghost-magnet { outline: 2px dashed var(--lime); outline-offset: 3px; }
+  .ts-tray-done { min-height: 52px; padding: 8px; font-size: 16px; text-align: center; }
+
+  .ts-game-side { order: 4; flex: none; display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+  .ts-score-plaque { padding: 5px 9px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,.42); }
+  .ts-hook { font-size: 19px; }
+  .ts-score-stub { padding: 1px 8px; } .ts-score-stub b { font-size: 24px; } .ts-score-stub span { font-size: 7px; }
+  .ts-answer-card { padding: 6px 8px; gap: 4px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,.42); position: relative; }
+  .ts-status { font-size: 9.5px; white-space: nowrap; }
+  .ts-chips { min-height: 0; gap: 5px; }
+  .ts-chips:empty { display: none; }
+  .ts-chip { min-height: 44px; height: 44px; padding: 0 12px; font-size: 13px; }
+  .ts-form { gap: 6px; }
+  .ts-input { height: 48px; min-height: 48px; padding: 0 11px; border-radius: 6px; }
+  .ts-submit-btn { width: 48px; height: 48px; min-width: 48px; border-radius: 6px; }
+  .ts-submit-btn:active:not(:disabled) { transform: translate(1px,2px); box-shadow: 1px 1px 0 #14171D; }
+  .ts-clue-box { padding: 5px 8px; font-size: 10px; }
+  .ts-companion { margin-top: 0; display: flex; align-items: flex-end; gap: 6px; }
+  .ts-companion-dock { padding: 0; margin: 0 0 -2px; flex: none; }
+  .ts-companion-mascot { width: 52px; min-height: 44px; }
+  .ts-companion-card { flex: 1 1 auto; min-width: 0; padding: 6px 8px; gap: 4px; border-radius: 7px; box-shadow: 3px 3px 0 var(--pm-accent); }
+  .ts-companion-msg { font-size: 11.5px; line-height: 1.18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ts-companion-stats { gap: 4px; }
+  .ts-mini-stat { padding: 2px 3px; } .ts-mini-stat b { font-size: 15px; } .ts-mini-stat span { font-size: 7px; }
+  .ts-companion.ts-pip-enter { animation: ts-pip-glisse .44s cubic-bezier(.2,1.5,.3,1) both; }
+  @keyframes ts-pip-glisse { 0%{transform:translateX(34px) rotate(2deg);opacity:0} 100%{transform:none;opacity:1} }
+
+  /* Clavier ouvert : la réponse reste au pouce, le plateau respire */
+  body.ts-kb .ts-companion, body.ts-kb .ts-score-plaque { display: none; }
+  body.ts-kb .ts-game-layout { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  body.ts-kb .ts-chips { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 8;
+    padding: 6px; border: 2px solid #14171D; border-radius: 7px; background: #FAF6EE; box-shadow: 3px 3px 0 #14171D; }
+  body.ts-kb .ts-chips:empty { display: none; }
+
+  /* Révélation : tampon, pas fondu mou */
+  .ts-reveal { padding: 9px 11px; gap: 6px; border-radius: 7px; box-shadow: 3px 3px 0 rgba(0,0,0,.42); }
+  .ts-reveal-name { font-size: 28px; transform-origin: left center; animation: ts-nom-tampon .42s cubic-bezier(.2,1.7,.3,1) both; }
+  @keyframes ts-nom-tampon { 0%{transform:scale(1.55) rotate(-4deg);opacity:0} 62%{transform:scale(.96) rotate(.6deg);opacity:1} 100%{transform:none;opacity:1} }
+  .ts-reveal-fact { font-size: 12px; }
+  .ts-reveal .ts-cta { min-height: 52px; }
+  .ts-seal { top: 8px; left: 8px; font-size: 17px; padding: 4px 11px; }
+
+  /* Résultat : ticket déchiré + éventail */
+  .ts-result-shell { min-height: var(--ts-vh); }
+  .ts-res-left { padding: 16px 14px; gap: 8px; }
+  .ts-res-pip { width: 118px; min-height: 44px; }
+  .ts-res-total { font-size: clamp(64px, 20vw, 92px); }
+  .ts-res-receipt { clip-path: polygon(0 2%,3% 0,7% 2%,12% 0,18% 2%,25% 0,33% 2%,42% 0,51% 2%,60% 0,69% 2%,78% 0,86% 2%,93% 0,100% 2%,100% 98%,94% 100%,87% 98%,79% 100%,70% 98%,61% 100%,52% 98%,43% 100%,34% 98%,25% 100%,17% 98%,9% 100%,3% 98%,0 100%); }
+  .ts-res-actions .ts-cta, .ts-res-left .ts-key { min-height: 48px; }
+  .ts-folio-list { overflow: visible; }
+  .ts-folio-list li { transform: rotate(var(--fan,0deg)); transform-origin: 12% 50%;
+    animation: ts-eventail .48s cubic-bezier(.2,1.45,.3,1) calc(var(--i,0) * 70ms) backwards; }
+  @keyframes ts-eventail { 0%{transform:translateY(18px) rotate(0deg) scale(.96);opacity:0}
+    100%{transform:rotate(var(--fan,0deg));opacity:1} }
+
+  /* Feuilles carnet / kiosque : bas d'écran, pouce */
+  .ts-sheet-wrap { align-items: flex-end; padding: 10px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .ts-sheet-outer { max-width: 100% !important; }
+  .ts-sheet { max-height: calc(var(--ts-vh) - 74px); border-radius: 12px 12px 8px 8px; }
+  .ts-sheet-head { padding: 11px 13px; }
+  .ts-sheet-close { width: 44px; height: 44px; min-width: 44px; }
+  .ts-sheet-body { padding: 13px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .ts-ticket-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .ts-ticket { grid-template-columns: 1fr; min-height: 76px; }
+  .ts-ticket-date { padding: 6px 3px; border-right: 0; border-bottom: 2px dashed rgba(250,246,238,.35); }
+  .ts-ticket-main { padding: 6px 5px; align-items: center; text-align: center; }
+  .ts-stamp-grid, .ts-badges-shelf { grid-template-columns: repeat(3, 1fr); }
+  .ts-postcard { grid-template-columns: 1fr auto; }
+  .ts-sheet .ts-cta { min-height: 52px; }
+
+  /* Transition feuille de carnet */
+  .ts-wipe i { box-shadow: -8px 0 0 rgba(20,23,29,.16); }
+  .ts-wipe.ts-wipe-back i { animation-name: ts-wipe-pass-back; }
+  @keyframes ts-wipe-pass-back { 0%{transform:translateX(102%)} 45%,55%{transform:translateX(0)} 100%{transform:translateX(-102%)} }
+}
+
+/* Petites hauteurs : on serre la matière, pas le plateau au hasard */
+@media (max-width: 768px) and (max-height: 700px) {
+  .ts-topbar { height: 48px; min-height: 48px; }
+  .ts-game-layout { gap: 4px; padding-top: 4px; }
+  .ts-game-hud { gap: 4px; padding: 5px 6px; }
+  .ts-tool-key { height: 44px; }
+  .ts-companion-mascot { width: 42px; }
+  .ts-companion-msg { -webkit-line-clamp: 1; }
+  .ts-mini-stat b { font-size: 13px; }
+  .ts-score-plaque { padding: 3px 8px; } .ts-hook { font-size: 16px; } .ts-score-stub b { font-size: 20px; }
+  .ts-tray-wrap { padding-bottom: 5px; }
+}
+@media (max-width: 360px) {
+  .ts-mode-badge { max-width: 104px; overflow: hidden; text-overflow: ellipsis; }
+  .ts-tool-key { font-size: 8px; } .ts-tool-key svg { display: none; }
+  .ts-hero-title { font-size: 54px; }
+  .ts-room-thumb { width: 84px; }
+}
+
+/* Mouvement réduit : états nets, Pip vivant mais immobile */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  .ts-mood-idle, .ts-marquee-track { animation: none !important; }
+  .ts-reveal-el { opacity: 1; transform: none; }
+}
+
+/* Correctifs après captures 390/360/320 : bac et bas d'écran resserrés */
+@media (max-width: 768px) {
+  .ts-specimen-fan { grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; }
+  .ts-spec-btn { max-width: none; }
+  .ts-spec-btn canvas { width: 100% !important; }
+  .ts-play-shell .ts-topbar { padding: 0 7px; gap: 5px; }
+  .ts-play-shell .ts-logo-text { font-size: 15px; }
+  .ts-play-shell .ts-logo-mark { width: 20px; height: 20px; }
+  .ts-play-shell .ts-top-right { gap: 5px; flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+  .ts-mode-badge { max-width: 118px; overflow: hidden; text-overflow: ellipsis; }
+  .ts-squares { display: none; }
+  .ts-clock-box { padding: 0 7px; }
+  .ts-tool-key { flex-direction: column; gap: 1px; padding: 3px 2px; line-height: 1; }
+  .ts-tool-key svg { display: none; }
+  .ts-tool-key span.lbl { justify-content: center; }
+  .ts-tray-head { min-height: 44px; }
+  .ts-game-side { gap: 4px; }
+  .ts-score-plaque { min-height: 40px; }
+  .ts-companion-stats { display: none; }
+  .ts-companion-card { padding: 7px 9px; }
+  .ts-companion-msg { -webkit-line-clamp: 2; }
+  .ts-answer-card { padding: 6px 8px; }
+}
+@media (max-width: 768px) and (max-height: 700px) {
+  .ts-companion-msg { -webkit-line-clamp: 1; }
+  .ts-mode-badge { max-width: 82px; }
+}
+@media (max-width: 768px) {
+  .ts-score-plaque { min-height: 36px; padding: 3px 9px; }
+  .ts-companion-mascot { width: 46px; }
+  .ts-companion-card { padding: 6px 9px; }
+}
+@media (max-width: 768px) and (max-height: 720px) {
+  .ts-game-hud { flex-direction: row; align-items: center; gap: 6px; padding: 5px 6px; }
+  .ts-hud-left { flex: 0 1 auto; }
+  .ts-hud-seg { display: none; }
+  .ts-edition-strip { flex-wrap: wrap; max-width: 118px; }
+  .ts-tools.row { flex: 1 1 auto; }
+  .ts-companion-msg { -webkit-line-clamp: 1; font-size: 11px; }
+  .ts-tray-wrap { padding: 4px 6px 5px; }
+  .ts-tray-head { margin-bottom: 2px; padding-bottom: 2px; }
+}
+@media (max-width: 768px) {
+  .ts-tray-head { min-height: 26px; position: relative; }
+  .ts-shuffle-btn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+  .ts-tray { gap: 0 4px; }
+  .pz-piece { margin: -6px 0; }
+}
+@media (max-width: 768px) and (max-height: 720px) {
+  .ts-game-hud { flex-direction: column; align-items: stretch; gap: 4px; padding: 5px 6px; }
+  .ts-edition-strip { flex-wrap: nowrap; max-width: none; }
+  .ts-hud-seg { display: block; }
+  .ts-score-plaque { min-height: 34px; }
+  .ts-companion-mascot { width: 42px; }
+}
+@media (max-width: 768px) and (max-height: 620px) {
+  .ts-play-shell .ts-topbar { min-height: 46px; }
+  .ts-board-frame-head { display: none; }
+  .ts-board-frame { padding: 5px; }
+  .ts-companion { display: none; }
+  .ts-answer-card { padding: 5px 7px; }
+}
+@media (max-width: 768px) {
+  .ts-tray-head { min-height: 44px; }
+  .ts-tray { margin-top: -14px; }
+}
+
+/* ================================================================
+   CORRECTIF 2 — verdict iPhone du 2 janvier 2027
+   Carrousels principe + collection/archives, footer compact,
+   barre du haut opaque, bac/badge/bulle sans texte coupé.
+   Mobile uniquement, PC gelé.
+   ================================================================ */
+.ts-car-nav { display: none; }
+
+@media (max-width: 768px) {
+  /* ---------- Barre du haut : papier opaque, rien ne transparaît ---------- */
+  .ts-topbar {
+    position: sticky; top: 0; z-index: 90;
+    height: auto; min-height: 52px;
+    padding-top: env(safe-area-inset-top);
+    background: var(--tb-bg, var(--paper));
+    background-color: var(--tb-bg, var(--paper));
+    border-bottom: 2.5px solid var(--tb-line, var(--ink));
+    box-shadow: 0 3px 0 rgba(20, 23, 29, 0.14);
+    isolation: isolate;
+  }
+  .ts-topbar::before {
+    content: ""; position: absolute; left: 0; right: 0;
+    bottom: 100%; height: 60px;
+    background: var(--tb-bg, var(--paper));
+  }
+  .ts-play-shell .ts-topbar { position: relative; }
+
+  /* ---------- Carrousels : planches qu'on fait glisser sur la table ---------- */
+  .ts-story-grid, .ts-spread-grid {
+    display: flex; flex-direction: row; align-items: stretch;
+    gap: 14px;
+    margin-left: -12px; margin-right: -12px;
+    padding: 6px 12px 14px;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 12px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+  .ts-story-grid::-webkit-scrollbar, .ts-spread-grid::-webkit-scrollbar { display: none; }
+  .ts-story-grid > *, .ts-spread-grid > * {
+    flex: 0 0 84%; width: 84%; max-width: 84%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .ts-story-panel { padding: 16px 15px 15px; gap: 8px; }
+  .ts-story-panel p { font-size: 14px; }
+  .ts-spread-card { padding: 20px 16px 16px; gap: 12px; }
+  .ts-binder-card { padding-left: 34px; }
+  .ts-binder-holes { left: 9px; }
+  .ts-spread-card .ts-sec-title { font-size: 34px !important; }
+  .ts-spread-card .ts-cta { min-height: 50px; }
+  /* Tampons de progression + indice swipe dessiné main */
+  .ts-car-nav {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 2px; min-height: 24px;
+    font-family: var(--hand); font-size: 19px; font-weight: 700;
+    color: var(--cobalt); transform: rotate(-1.2deg);
+  }
+  .ts-car-hint { margin-right: 2px; }
+  .ts-car-arrow { display: inline-block; animation: ts-car-nudge 1.6s ease-in-out infinite; }
+  .ts-car-nav.ts-car-end .ts-car-arrow { animation: none; transform: scaleX(-1); opacity: .45; }
+  .ts-car-nav.ts-car-end .ts-car-hint { opacity: .45; }
+  @keyframes ts-car-nudge { 0%,100%{transform:translateX(0) rotate(-2deg)} 50%{transform:translateX(5px) rotate(2deg)} }
+  .ts-car-dot {
+    width: 11px; height: 11px; border-radius: 3px;
+    border: 2px solid var(--ink); background: var(--white);
+    transform: rotate(45deg);
+    transition: transform .18s cubic-bezier(.2,1.6,.3,1), background .18s;
+  }
+  .ts-car-dot.on { background: var(--lime); transform: rotate(45deg) scale(1.3); box-shadow: 2px 2px 0 var(--ink); }
+
+  /* ---------- Footer : compact, une planche, pas un immeuble ---------- */
+  .ts-footer-wrap { margin-top: 18px; }
+  .ts-footer-pip { padding: 0 14px; margin-bottom: -6px; gap: 6px; }
+  .ts-footer-bubble { font-size: 15px; padding: 4px 9px; margin-bottom: 8px; }
+  .ts-footer-pip button { width: 64px; min-height: 44px; }
+  .ts-footer { padding: 14px 0 calc(10px + env(safe-area-inset-bottom)); border-top-width: 4px; }
+  .ts-footer-grid { gap: 12px; padding-bottom: 12px; }
+  .ts-footer-brand { flex-direction: row; align-items: center; gap: 10px; }
+  .ts-footer-logo-badge { flex: none; padding: 4px 9px 4px 5px; box-shadow: 3px 3px 0 var(--cobalt); }
+  .ts-footer-pitch { font-size: 11.5px; line-height: 1.35; max-width: none; }
+  .ts-footer-col-title { margin-bottom: 6px; font-size: 9.5px; }
+  .ts-footer-room-list { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ts-footer-room-btn { min-height: 44px; padding: 5px 8px; font-size: 9.5px; gap: 5px; }
+  .ts-footer-room-btn .sw { gap: 5px; }
+  .ts-footer-links { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+  .ts-footer-links button, .ts-footer-links a {
+    min-height: 44px; display: inline-flex; align-items: center;
+    font-size: 10.5px; padding: 0;
+  }
+  .ts-footer-bottom {
+    flex-direction: row; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; text-align: left;
+    gap: 6px 12px; padding-top: 10px; font-size: 9.5px;
+  }
+  .ts-back-top { width: auto; min-height: 44px; padding: 5px 12px; font-size: 9.5px; }
+
+  /* ---------- Partie : badge entier, bac propre, bulle entière ---------- */
+  .ts-play-shell .ts-logo-text { font-size: 14px; }
+  .ts-mode-badge {
+    max-width: none; overflow: visible; text-overflow: clip;
+    font-size: 9.5px; padding: 0 7px; letter-spacing: 0;
+    flex: none;
+  }
+  .ts-clock-box { font-size: 11px; padding: 0 7px; flex: none; }
+  .ts-play-shell .ts-key.sq { width: 40px; min-width: 40px; height: 40px; min-height: 40px; }
+  .ts-tray-head { min-height: 44px; margin-bottom: 2px; padding-bottom: 4px; position: static; }
+  .ts-shuffle-btn {
+    position: static; transform: none;
+    min-height: 44px; padding: 0 11px; font-size: 10px;
+    box-shadow: 2px 2px 0 var(--pm-lime);
+  }
+  .ts-shuffle-btn:active { transform: translate(1px, 2px); box-shadow: 1px 1px 0 var(--pm-lime); }
+  .ts-tray { margin-top: 0; gap: 2px 4px; }
+  .pz-piece { margin: 0; }
+  .ts-companion-msg {
+    display: block; -webkit-line-clamp: unset; overflow: visible;
+    font-size: 11.5px; line-height: 1.22;
+  }
+  .ts-companion-card { padding: 7px 9px; }
+}
+@media (max-width: 768px) and (max-height: 700px) {
+  .ts-companion-msg { -webkit-line-clamp: unset; font-size: 11px; }
+  .ts-mode-badge { max-width: none; }
+}
+@media (max-width: 360px) {
+  .ts-mode-badge { max-width: none; font-size: 8.5px; padding: 0 5px; }
+  .ts-play-shell .ts-logo-text { font-size: 13px; }
+  .ts-story-grid > *, .ts-spread-grid > * { flex-basis: 86%; width: 86%; max-width: 86%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-car-arrow { animation: none !important; }
+  .ts-story-grid, .ts-spread-grid { scroll-behavior: auto; }
+}
+
+/* ---------- Pilule de présence : tampon papier, point vivant ---------- */
+.ts-presence-pill {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 31px; padding: 0 11px 0 9px;
+  border: 2.2px solid var(--ink); border-radius: 999px;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 3px 3px 0 var(--lime);
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.02em; white-space: nowrap;
+  transform: rotate(-1deg);
+  flex: none;
+}
+.ts-presence-pill.is-hidden { display: none; }
+.ts-presence-dot {
+  position: relative; flex: none;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #2FA84F; border: 1.8px solid var(--ink);
+}
+.ts-presence-dot::after {
+  content: ""; position: absolute; inset: -5px;
+  border: 2px solid rgba(47, 168, 79, 0.55); border-radius: 50%;
+  animation: ts-presence-ring 2.4s ease-out infinite;
+}
+@keyframes ts-presence-ring {
+  0% { transform: scale(0.45); opacity: 0.9; }
+  70%, 100% { transform: scale(1.15); opacity: 0; }
+}
+.ts-presence-count { font-size: 12.5px; line-height: 1; }
+.ts-presence-sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.ts-presence-pill.ts-presence-pop { animation: ts-presence-stamp 0.32s cubic-bezier(0.2, 1.7, 0.3, 1); }
+@keyframes ts-presence-stamp {
+  0% { transform: rotate(-4deg) scale(1.22); }
+  55% { transform: rotate(1.5deg) scale(0.94); }
+  100% { transform: rotate(-1deg) scale(1); }
+}
+@media (max-width: 768px) {
+  .ts-presence-pill { height: 30px; padding: 0 9px 0 8px; gap: 5px; font-size: 10px; box-shadow: 2px 2px 0 var(--lime); }
+  .ts-presence-count { font-size: 11.5px; }
+  /* En partie, la barre est déjà pleine : point + nombre seulement,
+     rien ne recouvre le bac, le champ réponse ou Pip. */
+  .ts-play-shell .ts-presence-label { display: none; }
+  .ts-play-shell .ts-presence-pill { padding-right: 8px; }
+}
+@media (max-width: 360px) {
+  .ts-presence-label { display: none; }
+  .ts-presence-pill { padding-right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-presence-dot::after { animation: none; opacity: 0; }
+  .ts-presence-pill.ts-presence-pop { animation: none; }
 }

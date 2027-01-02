@@ -1,66 +1,53 @@
 # TESSERA
 
-Tous les drapeaux du monde en morceaux — recolle le puzzle et retrouve le pays.
+Un drapeau passé au massicot. Les morceaux sont dans le bac, mélangés, avec des pièces qui n'ont rien à faire là. Tu recolles. Tu trouves le pays. Pip regarde, il aide pas beaucoup.
 
-## À propos
+219 drapeaux en tout. Pays, îles, territoires. Certains se ressemblent beaucoup trop, c'est fait exprès.
 
-**TESSERA** est un jeu web de puzzle basé sur les drapeaux du monde. Chaque drapeau est découpé en pièces (comme un massicot), mélangées dans un bac, et il te faut les recoller pour identifier le pays.
+## Les salles
 
-Quatre salles différentes, un carnet de timbres à collectionner, un kiosque d'archives sur 14 jours, et un mascotte : Pip le pigeon en bonnet cobalt.
+Série du jour : 5 drapeaux, les mêmes pour tout le monde, une fois par jour. Pas de rattrapage.
+Classique : 5 drapeaux au hasard, tranquille, pas de chrono.
+Sprint 90s : 90 secondes, le bac grossit au fil des drapeaux.
+Expert : les pièces tournent à 90 degrés et le bac est plein à craquer.
 
-Créé par **Fyx**.
+Le score part de 500. Les outils coûtent des points, les fausses pièces aussi. Deviner tôt rapporte plus, si tu te trompes ça pique.
 
-## Fonctionnalités
+Il y a aussi un carnet de timbres pour les pays retrouvés, et un kiosque pour rejouer les séries des 14 derniers jours.
 
-- **4 salles de jeu** : Série du jour, Classique, Sprint 90s, Expert
-- **Puzzle par drapeau** : pièces à glisser sur un plateau 3×2, 3×3 ou 4×3
-- **Pièces pièges** : certaines pièces du bac ne vont pas sur le drapeau
-- **Indices** : indice géographique, révélation des couleurs, deviner "au flair"
-- **Carnet de timbres** : collectionne les drapeaux retrouvés et débloque des tampons
-- **Kiosque 14 jours** : rejoue les séries passées sans spoiler
-- **Sans pub, sans compte, 100% gratuit**
+## Lancer le jeu
 
-## Comment jouer
+Ouvre `index.html` dans un navigateur. C'est tout.
 
-1. Ouvre `index.html` dans ton navigateur
-2. Choisis une salle depuis le menu d'accueil
-3. Glisse les pièces du bac vers le plateau pour recoller le drapeau
-4. Une fois assez de vraies pièces posées, tente de deviner le pays ("au flair")
-5. Gagne des points, remplis ton carnet
-
-## Installation
-
-Aucune installation requise. Ouvre simplement le fichier `index.html` dans un navigateur moderne.
+Si tu préfères un serveur local :
 
 ```bash
-# Optionnel : serveur local pour le développement
 python3 -m http.server 8000
-# puis ouvre http://localhost:8000
 ```
 
-## Structure du projet
+Puis http://localhost:8000 dans le navigateur.
+
+## Les fichiers
 
 ```
-jeu web/
-├── index.html          # Point d'entrée
-├── assets/             # Icônes et images (favicon, pip-peek)
-├── js/
-│   ├── app.js          # Contrôleur principal et vues
-│   ├── art.js          # Dessins au trait (Pip, schémas, logo)
-│   ├── audio.js        # Effets sonores
-│   ├── flags.js        # Données des drapeaux
-│   ├── flags-world.js  # Liste complète des drapeaux
-│   └── puzzle.js       # Moteur de puzzle et découpe
-└── styles/
-    └── main.css        # Feuille de style unique
+index.html          la page
+styles/main.css     tout le style, un seul fichier
+js/app.js           le jeu, les écrans, les salles
+js/puzzle.js        la découpe des pièces
+js/art.js           les dessins, Pip compris
+js/audio.js         les petits sons
+js/flags.js         les drapeaux dessinés
+js/flags-world.js   la liste complète
+js/presence.js      le compteur de connectés, anonyme
+assets/             icône, Pip, polices
 ```
+
+Pas de pub. Pas de compte. Rien à installer.
 
 ## Licence
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE).
+© Fyx. Tous droits réservés. Voir le fichier LICENSE.
 
-## Crédits
+Les polices dans `assets/fonts/` sont sous licence SIL Open Font License, leurs fichiers de licence sont à côté.
 
-- Conception et développement : **Fyx**
-- Mascotte : Pip le pigeon
-- Technologies : HTML5 Canvas, CSS, JavaScript vanilla
+Fait par Fyx. HTML, CSS, JavaScript, canvas. Rien d'autre.

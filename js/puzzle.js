@@ -553,7 +553,10 @@ window.TESSERA_PUZZLE = (function(){
 
     function renderBoard(canvas, state){
       const ctx = canvas.getContext('2d');
-      canvas.width = BW; canvas.height = BH;
+      /* Plateau interne 660x440 : net sur mobile, DPR effectif capé sous 2,
+         et pas de réallocation canvas à chaque mouvement du doigt. */
+      if(canvas.width !== BW) canvas.width = BW;
+      if(canvas.height !== BH) canvas.height = BH;
 
       if(state.revealed || state.solved){
         ctx.drawImage(flagCanvas, 0, 0);

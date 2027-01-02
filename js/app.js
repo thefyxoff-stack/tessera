@@ -170,6 +170,36 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
+  /* Graine propre à l'appareil : créée une fois par navigateur, gardée en
+     localStorage. Les modes libres tirent avec elle (+ mode + n° de partie),
+     donc deux appareils n'ont pas les mêmes drapeaux. La Série du jour et le
+     kiosque n'utilisent jamais cette graine : identiques pour tout le monde. */
+  const DEVICE_KEY = 'tessera_device_v1';
+  function deviceState(){
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(DEVICE_KEY) || 'null'); } catch(e){}
+    if(!st || typeof st.seed !== 'string' || !st.seed){
+      let seed = '';
+      try {
+        const buf = new Uint32Array(4);
+        (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(buf) : buf.forEach((_, i) => { buf[i] = (Math.random() * 4294967295) >>> 0; });
+        seed = [...buf].map(n => n.toString(36)).join('-');
+      } catch(e){ seed = Date.now().toString(36) + '-' + ((Math.random() * 4294967295) >>> 0).toString(36); }
+      st = { seed, games: 0, last: {} };
+    }
+    if(typeof st.games !== 'number' || !(st.games >= 0)) st.games = 0;
+    if(!st.last || typeof st.last !== 'object' || Array.isArray(st.last)) st.last = {};
+    return st;
+  }
+  function saveDeviceState(st){ try { localStorage.setItem(DEVICE_KEY, JSON.stringify(st)); } catch(e){} }
+  function shuffledWith(arr, rng){
+    const a = [...arr];
+    for(let i = a.length - 1; i > 0; i--){
+      const j = (rng() * (i + 1)) | 0;
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
   function fmtSec(sec){
     const s = Math.max(0, sec | 0);
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -236,6 +266,97 @@
   });
 
   let view = 'home', activeRegion = 'all', session = null, clockId = null, judgeTimer = null, resTimer = null, resizeTimer = null, wiping = false;
+  const mqMobile = window.matchMedia ? window.matchMedia('(max-width: 768px)') : { matches: false };
+  const mqCoarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
+  const mqReduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const isMobile = () => mqMobile.matches;
+  const isCoarse = () => mqCoarse.matches || ('ontouchstart' in window);
+  function buzz(pattern){ if(isCoarse() && !mqReduced.matches && navigator.vibrate){ try { navigator.vibrate(pattern); } catch(e){} } }
+
+  /* Hauteur utile figée : la barre Safari ne fait plus sauter le plateau.
+     Recalcul seulement rotation, clavier, ou vrai changement de taille. */
+  let frozenVh = 0, frozenVw = 0, kbOpen = false, lastTapPiece = { id: null, at: 0 };
+  function viewportH(){ return Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight); }
+  function viewportW(){ return Math.round((window.visualViewport && window.visualViewport.width) || window.innerWidth); }
+  function freezeViewport(force){
+    const h = viewportH(), w = viewportW();
+    if(!force && frozenVh && Math.abs(w - frozenVw) < 2 && Math.abs(h - frozenVh) < 120 && !kbOpen) return;
+    frozenVh = h; frozenVw = w;
+    document.documentElement.style.setProperty('--ts-vh', h + 'px');
+    if(view === 'play') requestAnimationFrame(fitMobileBoard);
+  }
+  freezeViewport(true);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', () => {
+      const h = viewportH();
+      if(kbOpen || Math.abs(viewportW() - frozenVw) >= 2 || Math.abs(h - frozenVh) >= 120) freezeViewport(true);
+    });
+  }
+  window.addEventListener('orientationchange', () => setTimeout(() => freezeViewport(true), 80));
+  document.addEventListener('focusin', e => {
+    if(e.target && e.target.id === 'guess-input' && isMobile()){
+      kbOpen = true; document.body.classList.add('ts-kb');
+      setTimeout(() => { freezeViewport(true); fitMobileBoard(); }, 60);
+      setTimeout(() => { freezeViewport(true); fitMobileBoard(); }, 320);
+    }
+  });
+  document.addEventListener('focusout', e => {
+    if(e.target && e.target.id === 'guess-input'){
+      setTimeout(() => { kbOpen = false; document.body.classList.remove('ts-kb'); freezeViewport(true); fitMobileBoard(); }, 60);
+    }
+  });
+
+  /* Reprise de partie mobile : état sauvegardé à chaque pose / action. */
+  const RESUME_KEY = 'tessera_resume_v1';
+  function saveResume(){
+    try {
+      if(!session || !session.round || view !== 'play'){ return; }
+      const r = session.round;
+      const data = {
+        at: Date.now(), modeId: session.mode.id, dateKey: session.dateKey, region: activeRegion, drawKey: session.drawKey || null,
+        flagCodes: session.flags.map(f => f.code), index: session.index,
+        totalScore: session.totalScore, elapsedSec: session.elapsedSec, sprintLeft: session.sprintLeft,
+        combo: session.combo, bestCombo: session.bestCombo,
+        results: session.results.map(x => ({ code: x.flag.code, score: x.score, loss: x.loss, timeLoss: x.timeLoss, won: x.won, early: x.early, hints: x.hints, geoHint: x.geoHint, colorUsed: x.colorUsed, sec: x.sec })),
+        round: {
+          seed: r.seed, placed: r.puzzle.pieces.filter(x => x.placed).map(x => x.id),
+          eliminated: r.puzzle.trayOrder.filter(x => x.eliminated).map(x => String(x.id)),
+          rots: Object.fromEntries(r.puzzle.trayOrder.map(x => [String(x.id), x.rot])),
+          tray: r.puzzle.trayOrder.map(x => String(x.id)),
+          solved: r.solved, revealed: r.revealed, earlyGuess: r.earlyGuess, roundLoss: r.roundLoss,
+          timeLoss: r.timeLoss, triesUsed: r.triesUsed, hintCount: r.hintCount, geoHintUsed: r.geoHintUsed,
+          trayColorUsed: r.trayColorUsed, wrongDrops: r.wrongDrops, decoysCaught: r.decoysCaught,
+          selectedId: r.selectedId, statusMsg: r.statusMsg, verdict: r.verdict, seal: r.seal, won: r.won,
+          quip: r.quip, mood: r.mood, ageSec: Math.floor((Date.now() - r.startedAt) / 1000)
+        }
+      };
+      localStorage.setItem(RESUME_KEY, JSON.stringify(data));
+    } catch(e){}
+  }
+  function clearResume(){ try { localStorage.removeItem(RESUME_KEY); } catch(e){} }
+  function readResume(){
+    try {
+      const d = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null');
+      if(!d || !d.modeId || Date.now() - d.at > 12 * 3600 * 1000) return null;
+      return d;
+    } catch(e){ return null; }
+  }
+  function fitMobileBoard(){
+    if(!isMobile() || view !== 'play') return;
+    const zone = document.querySelector('.ts-board-zone');
+    const frame = $('board-frame');
+    if(!zone || !frame) return;
+    const zw = zone.clientWidth, zh = zone.clientHeight;
+    if(zw < 80 || zh < 60) return;
+    const chrome = frame.querySelector('.ts-masthead, .ts-checkers');
+    const chromeH = chrome ? chrome.offsetHeight + 6 : 0;
+    const pad = 12;
+    const byW = zw - 4;
+    const byH = Math.max(120, (zh - chromeH - pad) * 1.5);
+    const w = Math.floor(Math.min(byW, byH));
+    document.documentElement.style.setProperty('--ts-board-w', w + 'px');
+  }
+
   let demoOrder = [2, 0, 3, 1];
   let demoSelected = null;
 
@@ -264,10 +385,10 @@
     return `<div class="ts-marquee" aria-hidden="true"><div class="ts-marquee-track">${row}${row}${row}${row}</div></div>`;
   }
 
-  function transitionTo(fn, accent){
-    if(wiping){ fn(); return; }
+  function transitionTo(fn, accent, back){
+    if(wiping || mqReduced.matches){ fn(); if(window.scrollTo) window.scrollTo(0, 0); return; }
     wiping = true; A.playSwoosh();
-    const w = document.createElement('div'); w.className = 'ts-wipe';
+    const w = document.createElement('div'); w.className = 'ts-wipe' + (back ? ' ts-wipe-back' : '');
     w.innerHTML = `<i style="background:${accent || '#1E4ED8'};--d:0"></i><i style="background:#C9F25A;--d:0.6"></i><i style="background:#14171D;--d:1.2"></i>`;
     fxRoot.appendChild(w);
     setTimeout(() => { fn(); if(window.scrollTo) window.scrollTo(0, 0); }, 210);
@@ -338,9 +459,20 @@
   }
 
   window.addEventListener('resize', () => {
-    if(view !== 'play' || !session || !session.round || session.round.revealed) return;
-    clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawBoardAndTray(), 80);
+    freezeViewport(false);
+    if(view !== 'play' || !session || !session.round) return;
+    clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { fitMobileBoard(); drawBoardAndTray(); }, 80);
   });
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){ hiddenAt = Date.now(); saveResume(); }
+    else if(hiddenAt){
+      const delta = Date.now() - hiddenAt; hiddenAt = 0;
+      if(session && session.round && !session.round.revealed) session.round.startedAt += delta;
+      freezeViewport(true);
+    }
+  });
+  window.addEventListener('pagehide', saveResume);
 
   window.addEventListener('keydown', e => {
     if(!e.key) return;
@@ -354,10 +486,15 @@
   // --- 1. HOME / MENU DÉFILANT CONTINU ---
   function renderHome(){
     stopClock(); view = 'home';
+    document.body.classList.remove('ts-playing', 'ts-kb'); kbOpen = false;
     document.body.removeAttribute('data-theme');
     const today = todayUTC();
     const todaySave = STORE.daily[today];
     const discPct = Math.round((STORE.discovered.length / F.ALL.length) * 100);
+    const lettersSeen = (() => { try { return sessionStorage.getItem('tessera_letters') === '1'; } catch(e){ return false; } })();
+    try { sessionStorage.setItem('tessera_letters', '1'); } catch(e){}
+    const resume = isMobile() ? readResume() : null;
+    const resumeMode = resume ? MODES.find(m => m.id === resume.modeId) : null;
     const letters = 'TESSERA'.split('').map((ch, i) => `<span class="ts-letter" style="--li:${i}">${ch}</span>`).join('');
 
     const regionTabs = REGIONS.map(rg => `<button type="button" class="ts-region-tab ${activeRegion === rg.id ? 'active' : ''}" data-region="${rg.id}">${rg.label}</button>`).join('');
@@ -424,6 +561,7 @@
             <a class="ts-nav-a" href="#sec-carnet">Atlas</a>
           </nav>
           <div class="ts-top-right">
+            ${window.TesseraPresence ? TesseraPresence.pillHtml() : ''}
             <button class="ts-key" id="btn-stats" style="--k:#C9F25A">${ART.iconStats()}<span class="ktxt">Carnet</span></button>
             <button class="ts-key" id="btn-archive" style="--k:#FF5A36;--ki:#FAF6EE">${ART.iconArchive()}<span class="ktxt">Kiosque</span></button>
             <span class="ts-date-stamp">${shortDateFr(today)}</span>
@@ -437,11 +575,12 @@
               <div class="ts-hero-copy">
                 <span class="ts-hero-stamp-tag"><span>Plan n° ${F.ALL.length} / Découpé au cutter</span></span>
                 <div class="ts-hero-title-wrap">
-                  <h1 class="ts-hero-title" aria-label="TESSERA">${letters}</h1>
+                  <h1 class="ts-hero-title ${lettersSeen ? 'ts-letters-seen' : ''}" aria-label="TESSERA">${letters}</h1>
                   ${ART.sparkDoodle('#FF5A36')}
                 </div>
                 <p class="ts-hero-sub">Remets les drapeaux <span class="ts-u-wrap">en&nbsp;morceaux${ART.underlineStroke('#FF5A36')}</span>, retrouve le&nbsp;pays.</p>
                 <p class="ts-hero-desc">On a passé un drapeau au massicot. Pip (le pigeon en bonnet) a tout mélangé dans le bac. À toi de recoller le bazar. Si tu confonds la Pologne et l’Indonésie, on dira rien.</p>
+                ${resume && resumeMode ? `<button type="button" class="ts-resume-banner" id="btn-resume"><span><small>Partie en cours</small>Reprendre ${esc(resumeMode.title)} · drapeau ${(resume.index || 0) + 1}</span><span>${resume.totalScore}/500 →</span></button>` : ''}
                 <div class="ts-hero-actions">
                   <button class="ts-cta" id="btn-quick-daily">
                     <span>${todaySave ? 'Revoir ma série du jour' : 'Jouer la grille du jour'}</span>
@@ -613,8 +752,8 @@
               </div>
 
               <div class="ts-footer-bottom">
-                <span>Tessera, ${F.ALL.length} drapeaux dessinés sur canvas. Pas de pub, pas de compte.</span>
-                <span>Créé par <strong>Fyx</strong></span>
+                <span>Tessera, ${F.ALL.length} drapeaux dessinés sur canvas. Pas de pub, pas de compte. Présence anonyme, aucun suivi.</span>
+                <span>© Fyx — Créé par <strong>Fyx</strong></span>
                 <button type="button" class="ts-back-top" id="btn-back-top">${ART.iconDown()}<span>Remonter</span></button>
               </div>
             </div>
@@ -639,8 +778,14 @@
     }
     app.querySelectorAll('canvas[data-spec-cv]').forEach(cv => paintSpecimen(cv, false));
 
+    app.querySelectorAll('.ts-letter').forEach(el => {
+      el.onclick = () => { el.classList.remove('ts-letter-tap'); void el.offsetWidth; el.classList.add('ts-letter-tap'); A.playKeyTick(); };
+    });
+    const resumeBtn = $('btn-resume');
+    if(resumeBtn) resumeBtn.onclick = () => { A.playClick(); transitionTo(() => restoreResume(readResume()), '#C9F25A'); };
     app.querySelectorAll('[data-spec]').forEach(btn => {
       btn.onclick = () => {
+        btn.classList.remove('ts-spec-flip'); void btn.offsetWidth; btn.classList.add('ts-spec-flip');
         const code = btn.getAttribute('data-spec');
         const sp = HERO_SPECIMENS.find(x => x.code === code);
         const cv = btn.querySelector('canvas');
@@ -673,6 +818,37 @@
 
     renderDemoBoard();
 
+    // Carrousels mobile (principe + collection/archives) : tampons de
+    // progression et indice swipe. Invisibles sur PC via CSS, le DOM
+    // ajouté ne change rien au rendu desktop.
+    app.querySelectorAll('.ts-story-grid, .ts-spread-grid').forEach(grid => {
+      const cards = [...grid.children];
+      if(cards.length < 2) return;
+      const nav = document.createElement('div');
+      nav.className = 'ts-car-nav';
+      nav.setAttribute('aria-hidden', 'true');
+      nav.innerHTML = `<span class="ts-car-hint">glisse</span>` +
+        cards.map((_, i) => `<span class="ts-car-dot${i === 0 ? ' on' : ''}"></span>`).join('') +
+        `<span class="ts-car-arrow">→</span>`;
+      grid.after(nav);
+      const dots = [...nav.querySelectorAll('.ts-car-dot')];
+      let ticking = false;
+      grid.addEventListener('scroll', () => {
+        if(ticking) return; ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const mid = grid.scrollLeft + grid.clientWidth / 2;
+          let best = 0, bestD = Infinity;
+          cards.forEach((c, i) => {
+            const d = Math.abs((c.offsetLeft + c.offsetWidth / 2) - mid);
+            if(d < bestD){ bestD = d; best = i; }
+          });
+          dots.forEach((d, i) => d.classList.toggle('on', i === best));
+          nav.classList.toggle('ts-car-end', best === cards.length - 1);
+        });
+      }, { passive: true });
+    });
+
     const pipDeckBtn = $('btn-pip-deck');
     const pipDeckLine = $('pip-deck-line');
     pipDeckBtn.onclick = () => boopPip(pipDeckBtn, '#C9F25A', msg => { if(pipDeckLine) pipDeckLine.textContent = msg; });
@@ -686,7 +862,7 @@
     $('btn-foot-mute').onclick = () => { A.toggleMute(); renderHome(); };
     $('btn-back-top').onclick = () => { A.playClick(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
     app.querySelectorAll('[data-mini-day]').forEach(btn => {
-      btn.onpointerenter = () => A.playHover();
+      btn.onpointerenter = () => { if(!isCoarse()) A.playHover(); };
       btn.onclick = () => {
         const d = btn.getAttribute('data-mini-day');
         A.playClick();
@@ -720,12 +896,12 @@
     $('btn-demo-play').onclick = () => { A.playClick(); transitionTo(() => startMode('classic', today), '#E05A3A'); };
 
     app.querySelectorAll('[data-region]').forEach(b => {
-      b.onpointerenter = () => A.playHover();
+      b.onpointerenter = () => { if(!isCoarse()) A.playHover(); };
       b.onclick = () => { activeRegion = b.getAttribute('data-region'); A.playClick(); renderHome(); };
     });
     app.querySelectorAll('.ts-room-card').forEach(btn => {
       const id = btn.getAttribute('data-mode'); const md = MODES.find(m => m.id === id);
-      btn.onpointerenter = () => A.playHover();
+      btn.onpointerenter = () => { if(!isCoarse()) A.playHover(); };
       btn.onclick = () => {
         A.playClick();
         if(id === 'daily' && STORE.daily[today]) openDailyAlreadyPlayedOrReplay(today);
@@ -772,7 +948,7 @@
           const tmp = demoOrder[demoSelected]; demoOrder[demoSelected] = demoOrder[slotIdx]; demoOrder[slotIdx] = tmp;
           demoSelected = null;
           if(demoOrder.every((v, i) => v === i)){
-            A.playPuzzleComplete();
+            buzz([14, 30, 14]); A.playPuzzleComplete();
             const r = board.getBoundingClientRect();
             spawnBurstAt(r.left + r.width / 2, r.top + r.height / 2, '#C9F25A', 18);
           } else A.playSnap(0.6, 1);
@@ -794,21 +970,45 @@
         used.add(item.code); return item;
       };
       const used = new Set();
-      return [pickOne(easy, used), pickOne(med, used), pickOne(med, used), pickOne(hard, used), pickOne(hard, used)];
+      return { flags: [pickOne(easy, used), pickOne(med, used), pickOne(med, used), pickOne(hard, used), pickOne(hard, used)], drawKey: null };
     }
+    /* Modes libres : tirage propre à l'appareil. Graine appareil + mode +
+       région + numéro de partie (incrémenté à chaque partie libre), donc
+       deux appareils diffèrent, et un même appareil ne rejoue pas la même
+       série. Les drapeaux de la partie précédente du même mode sont repoussés
+       hors du début de série quand le vivier le permet. */
+    const dev = deviceState();
+    dev.games += 1;
+    const drawKey = `tessera_libre_${dev.seed}_${modeId}_${activeRegion}_${dev.games}`;
+    const rng = mulberry32(hashStr(drawKey));
     const regDef = REGIONS.find(x => x.id === activeRegion) || REGIONS[0];
     let pool = F.ALL.filter(regDef.match);
     if(pool.length < 5) pool = [...F.ALL];
     if(modeId === 'expert'){
       const h = pool.filter(f => f.diff >= 2);
       if(h.length >= 5) pool = h;
-    } else if(modeId === 'sprint'){
-      const first = pool.filter(f => f.diff <= 2).sort(() => Math.random() - 0.5);
-      const rare = pool.filter(f => f.diff === 3).sort(() => Math.random() - 0.5);
-      return first.length >= 6 ? [...first.slice(0, 6), ...[...first.slice(6), ...rare].sort(() => Math.random() - 0.5)] : [...pool].sort(() => Math.random() - 0.5);
     }
-    const shuffled = [...pool].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, 5);
+    const headCount = modeId === 'sprint' ? 6 : 5;
+    const prev = new Set(Array.isArray(dev.last[modeId]) ? dev.last[modeId] : []);
+    const avoidPrevHead = list => {
+      if(!prev.size) return list;
+      const fresh = list.filter(f => !prev.has(f.code));
+      const again = list.filter(f => prev.has(f.code));
+      return fresh.length >= Math.min(headCount, list.length) ? [...fresh, ...again] : list;
+    };
+    let flags;
+    if(modeId === 'sprint'){
+      const first = shuffledWith(pool.filter(f => f.diff <= 2), rng);
+      const rare = shuffledWith(pool.filter(f => f.diff === 3), rng);
+      flags = first.length >= 6
+        ? avoidPrevHead([...first.slice(0, 6), ...shuffledWith([...first.slice(6), ...rare], rng)])
+        : avoidPrevHead(shuffledWith(pool, rng));
+    } else {
+      flags = avoidPrevHead(shuffledWith(pool, rng)).slice(0, 5);
+    }
+    dev.last[modeId] = flags.slice(0, headCount).map(f => f.code);
+    saveDeviceState(dev);
+    return { flags, drawKey };
   }
 
   function deductPoints(amount, silent){
@@ -830,14 +1030,15 @@
   function startMode(modeId, dateKey){
     stopClock();
     const mode = MODES.find(m => m.id === modeId) || MODES[0];
+    const draw = pickFlagsForSession(modeId, dateKey || todayUTC());
     session = {
       mode, regionLabel: modeId === 'daily' ? 'Toutes' : (REGIONS.find(x => x.id === activeRegion) || REGIONS[0]).label,
-      dateKey: dateKey || todayUTC(), flags: pickFlagsForSession(modeId, dateKey || todayUTC()),
+      dateKey: dateKey || todayUTC(), flags: draw.flags, drawKey: draw.drawKey,
       index: 0, results: [], totalScore: START_POINTS, elapsedSec: 0, sprintLeft: modeId === 'sprint' ? 90 : 0,
       combo: 0, bestCombo: 0, round: null
     };
     clockId = setInterval(() => {
-      if(!session || view !== 'play') return;
+      if(!session || view !== 'play' || document.hidden) return;
       session.elapsedSec++;
       const r = session.round;
       if(session.mode.id === 'sprint'){
@@ -901,13 +1102,59 @@
     'Plus de pièces que de cases, normal.'
   ];
 
+  function restoreResume(d){
+    if(!d) { renderHome(); return; }
+    const mode = MODES.find(m => m.id === d.modeId) || MODES[0];
+    activeRegion = d.region || 'all';
+    const flags = (d.flagCodes || []).map(c => F.ALL.find(f => f.code === c)).filter(Boolean);
+    if(!flags.length){ clearResume(); renderHome(); return; }
+    session = {
+      mode, regionLabel: mode.id === 'daily' ? 'Toutes' : (REGIONS.find(x => x.id === activeRegion) || REGIONS[0]).label,
+      dateKey: d.dateKey || todayUTC(), flags, drawKey: d.drawKey || null, index: d.index || 0,
+      results: (d.results || []).map(x => ({ flag: F.ALL.find(f => f.code === x.code) || flags[0], score: x.score, loss: x.loss, timeLoss: x.timeLoss, won: x.won, early: x.early, hints: x.hints, geoHint: x.geoHint, colorUsed: x.colorUsed, sec: x.sec })),
+      totalScore: d.totalScore, elapsedSec: d.elapsedSec || 0, sprintLeft: d.sprintLeft || 0,
+      combo: d.combo || 0, bestCombo: d.bestCombo || 0, round: null, resumeRound: d.round
+    };
+    startClockOnly();
+    loadRound(session.index);
+  }
+  function startClockOnly(){
+    stopClock();
+    clockId = setInterval(() => {
+      if(!session || view !== 'play' || document.hidden) return;
+      session.elapsedSec++;
+      const r = session.round;
+      if(session.mode.id === 'sprint'){
+        session.sprintLeft = Math.max(0, session.sprintLeft - 1);
+        const tel = $('hud-clock'); if(tel){ tel.textContent = fmtSec(session.sprintLeft); tel.classList.toggle('urgent', session.sprintLeft <= 15); }
+        const big = $('sprint-big-clock'); if(big){ big.textContent = fmtSec(session.sprintLeft); big.classList.toggle('urgent', session.sprintLeft <= 15); }
+        if(r && !r.revealed && !r.judging && session.elapsedSec > PENALTY.sprintGraceSec){ r.timeLoss += 1; deductPoints(1, true); }
+        if(session.sprintLeft <= 10 && session.sprintLeft > 0) A.playTick();
+        if(session.sprintLeft <= 0){ stopClock(); transitionTo(finishSession, session.mode.color); }
+      } else {
+        const tel = $('hud-clock'); if(tel) tel.textContent = fmtSec(session.elapsedSec);
+        if(r && !r.revealed && !r.judging){
+          const roundSec = Math.floor((Date.now() - r.startedAt) / 1000);
+          const rtel = $('round-time'); if(rtel) rtel.textContent = fmtSec(roundSec);
+          const targetLoss = Math.min(PENALTY.roundTimeCap, Math.floor(Math.max(0, roundSec - PENALTY.roundGraceSec) / PENALTY.roundSecStep));
+          const delta = targetLoss - r.timeLoss;
+          if(delta > 0){ r.timeLoss += delta; deductPoints(delta, true); }
+        }
+      }
+    }, 1000);
+  }
+
   function loadRound(idx){
     const flag = session.flags[idx % session.flags.length];
     const cfg = getGridForRound(session.mode.id, idx);
-    const rng = session.mode.id === 'daily' ? mulberry32(hashStr(`tessera_${session.dateKey}_${idx}`)) : Math.random;
+    const savedRound = session.resumeRound || null;
+    const seed = savedRound && savedRound.seed ? savedRound.seed
+      : (session.mode.id === 'daily' ? hashStr(`tessera_${session.dateKey}_${idx}`)
+        : hashStr(`${session.drawKey || 'tessera_libre_sans_graine'}_manche_${idx}`));
+    const rng = mulberry32(seed);
     session.index = idx;
     session.round = {
-      flag,
+      seed, flag,
       puzzle: P.create(flag, { cols: cfg.cols, rows: cfg.rows, allowRotate: cfg.rotate, rng, decoyCount: cfg.decoys, decoyPool: F.ALL }),
       solved: false, revealed: false, earlyGuess: false,
       roundLoss: 0, timeLoss: 0, triesUsed: 0, hintCount: 0, geoHintUsed: false, trayColorUsed: false, wrongDrops: 0, decoysCaught: 0,
@@ -917,7 +1164,31 @@
         ? `${session.mode.pipStart} Certaines pièces ne vont pas sur la grille.`
         : pick(DECOY_START_QUIPS)
     };
+    if(savedRound){
+      const r = session.round;
+      (savedRound.placed || []).forEach(id => { const pc = r.puzzle.pieces.find(x => x.id === id); if(pc) pc.placed = true; });
+      (savedRound.eliminated || []).forEach(id => { const pc = r.puzzle.trayOrder.find(x => String(x.id) === String(id)); if(pc) pc.eliminated = true; });
+      Object.entries(savedRound.rots || {}).forEach(([id, rot]) => { const pc = r.puzzle.trayOrder.find(x => String(x.id) === String(id)); if(pc) pc.rot = rot; });
+      if(Array.isArray(savedRound.tray) && savedRound.tray.length === r.puzzle.trayOrder.length){
+        const byId = new Map(r.puzzle.trayOrder.map(x => [String(x.id), x]));
+        const ordered = savedRound.tray.map(id => byId.get(String(id))).filter(Boolean);
+        if(ordered.length === r.puzzle.trayOrder.length){
+          r.puzzle.trayOrder.splice(0, r.puzzle.trayOrder.length, ...ordered);
+        }
+      }
+      Object.assign(r, {
+        solved: !!savedRound.solved, revealed: !!savedRound.revealed, earlyGuess: !!savedRound.earlyGuess,
+        roundLoss: savedRound.roundLoss || 0, timeLoss: savedRound.timeLoss || 0, triesUsed: savedRound.triesUsed || 0,
+        hintCount: savedRound.hintCount || 0, geoHintUsed: !!savedRound.geoHintUsed, trayColorUsed: !!savedRound.trayColorUsed,
+        wrongDrops: savedRound.wrongDrops || 0, decoysCaught: savedRound.decoysCaught || 0,
+        selectedId: savedRound.selectedId, statusMsg: savedRound.statusMsg || '', verdict: savedRound.verdict || '',
+        seal: savedRound.seal || '', won: !!savedRound.won, quip: savedRound.quip || r.quip, mood: savedRound.mood || 'idle',
+        startedAt: Date.now() - (savedRound.ageSec || 0) * 1000
+      });
+      session.resumeRound = null;
+    }
     renderPlay();
+    saveResume();
   }
 
   function segmentsHtml(totalScore){
@@ -968,7 +1239,7 @@
         </div>
         <div class="ts-chips" id="chips-box"></div>
         <form class="ts-form" id="guess-form" autocomplete="off">
-          <input class="ts-input" id="guess-input" type="text" placeholder="${canGuess ? 'Tape le pays…' : (needFlair > 0 ? `Pose ${needFlair} pièce${needFlair > 1 ? 's' : ''} d’abord` : 'Verrouillé (clique Au flair)')}" ${canGuess ? '' : 'disabled'} />
+          <input class="ts-input" id="guess-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" inputmode="text" placeholder="${canGuess ? 'Tape le pays…' : (needFlair > 0 ? `Pose ${needFlair} pièce${needFlair > 1 ? 's' : ''} d’abord` : 'Verrouillé (clique Au flair)')}" ${canGuess ? '' : 'disabled'} />
           <button class="ts-submit-btn" id="btn-submit" type="submit" ${canGuess ? '' : 'disabled'} aria-label="Valider">${ART.iconArrow()}</button>
         </form>
       </div>
@@ -995,7 +1266,7 @@
 
   function buildBoardBlock(r, m, chromeHtml, extraFrameCls){
     return `
-      <div class="ts-board-zone">
+      <div class="ts-board-zone ${r._entered ? '' : 'ts-board-enter'}">
         <div class="ts-board-frame ${extraFrameCls || ''}" id="board-frame">
           ${m.id === 'daily' ? `<span class="ts-tape tl" style="--t:#C9F25A"></span>` : ''}
           ${m.id === 'classic' ? `<span class="ts-ruler-top" aria-hidden="true"></span><span class="ts-ruler-left" aria-hidden="true"></span><span class="ts-tape tl" style="--t:#C9F25A"></span>` : ''}
@@ -1012,7 +1283,7 @@
 
   function buildCompanionBlock(r, m, roundSec){
     return `
-      <div class="ts-companion">
+      <div class="ts-companion ${r._entered ? '' : 'ts-pip-enter'}">
         <div class="ts-companion-dock"><button type="button" class="ts-companion-mascot" id="btn-pip-play" title="Clique Pip">${ART.pipPeek(r.mood)}</button></div>
         <div class="ts-companion-card">
           <p class="ts-companion-msg" id="companion-msg">${esc(r.quip)}</p>
@@ -1029,6 +1300,8 @@
   // --- 3. ÉCRAN DE JEU : MÊME DESIGN ERGONOMIQUE SPRINT 90s POUR LES 4 MODES (FIXE 100dvh!) ---
   function renderPlay(){
     view = 'play';
+    document.body.classList.add('ts-playing');
+    freezeViewport(false);
     const r = session.round; const m = session.mode;
     const placedCount = r.puzzle.pieces.filter(p => p.placed).length;
     const totalCount = r.puzzle.pieces.length;
@@ -1128,6 +1401,7 @@
         <header class="ts-topbar">
           <button class="ts-logo-btn" id="btn-home" title="Retour au menu">${logoHtml()}</button>
           <div class="ts-top-right">
+            ${window.TesseraPresence ? TesseraPresence.pillHtml() : ''}
             <span class="ts-mode-badge">${esc(m.title)}${m.id !== 'sprint' ? ` ${session.index + 1}/${m.rounds}` : ''}</span>
             ${squaresHtml}
             <span class="ts-clock-box ${m.id === 'sprint' && session.sprintLeft <= 15 ? 'urgent' : ''}" id="hud-clock">${fmtSec(m.id === 'sprint' ? session.sprintLeft : session.elapsedSec)}</span>
@@ -1138,16 +1412,17 @@
       </main>
     `;
 
-    $('btn-home').onclick = () => { A.playClick(); transitionTo(renderHome, '#FAF6EE'); };
+    $('btn-home').onclick = () => { saveResume(); A.playClick(); transitionTo(renderHome, '#FAF6EE', true); };
     $('btn-mute').onclick = () => { A.toggleMute(); renderPlay(); };
     const pipPlay = $('btn-pip-play');
     if(pipPlay) pipPlay.onclick = () => boopPip(pipPlay, m.color, msg => { r.quip = msg; r.mood = 'wink'; updateCompanion(); });
 
     drawBoardAndTray();
+    requestAnimationFrame(() => { fitMobileBoard(); drawBoardAndTray(); r._entered = true; });
 
     if(!r.revealed){
       const shuffleBtn = $('btn-shuffle');
-      if(shuffleBtn) shuffleBtn.onclick = () => { r.puzzle.reshuffleTray(); r.quip = 'Allez, tout est rebattu.'; r.mood = 'idle'; A.playShuffle(); updateCompanion(); drawBoardAndTray(); };
+      if(shuffleBtn) shuffleBtn.onclick = () => { r.puzzle.reshuffleTray(); r.quip = 'Allez, tout est rebattu.'; r.mood = 'idle'; A.playShuffle(); updateCompanion(); drawBoardAndTray(); saveResume(); };
       const hintBtn = $('btn-hint'); if(hintBtn) hintBtn.onclick = useHintPiece;
       const colorBtn = $('btn-color'); if(colorBtn) colorBtn.onclick = useColorReveal;
       const geoBtn = $('btn-geo'); if(geoBtn) geoBtn.onclick = useGeoHint;
@@ -1162,8 +1437,8 @@
         }
         r.earlyGuess = true; r.mood = 'hype';
         r.quip = 'Au flair ouvert : réponds vite pour sauver tes points de temps.';
-        r.statusMsg = 'Mode Au flair actif, 3 essais'; A.playClick(); renderPlay();
-        setTimeout(() => { const inp = $('guess-input'); if(inp) inp.focus(); }, 40);
+        r.statusMsg = 'Mode Au flair actif, 3 essais'; A.playClick(); renderPlay(); saveResume();
+        if(!isMobile()) setTimeout(() => { const inp = $('guess-input'); if(inp) inp.focus(); }, 40);
       };
       const giveBtn = $('btn-giveup'); if(giveBtn) giveBtn.onclick = () => { if(r.judging) return; A.playClick(); finishRound(false, true, r); };
 
@@ -1177,7 +1452,7 @@
           }
         });
         $('guess-form').addEventListener('submit', e => { e.preventDefault(); submitGuess(inp.value); });
-        setTimeout(() => inp.focus(), 30);
+        if(!isMobile() && !isCoarse()) setTimeout(() => inp.focus(), 30);
       }
     } else {
       $('btn-next').onclick = () => { A.playClick(); nextRound(); };
@@ -1198,12 +1473,13 @@
     const unitW = pz.allowRotate ? Math.max(sample.canvas.width, sample.canvas.height) : sample.canvas.width;
     const unitH = pz.allowRotate ? Math.max(sample.canvas.width, sample.canvas.height) : sample.canvas.height;
     const availW = (tray.clientWidth && tray.clientWidth > 120) ? tray.clientWidth : Math.min(window.innerWidth * 0.90, 1180);
-    const rows = window.innerWidth >= 960 ? 1 : (count <= 3 ? 1 : 2);
+    const rows = window.innerWidth >= 960 ? 1 : (count <= 4 ? 1 : 2);
     const cols = Math.ceil(count / rows);
-    const maxTrayH = window.innerWidth >= 960 ? 108 : 196;
+    const vh = frozenVh || window.innerHeight;
+    const maxTrayH = window.innerWidth >= 960 ? 108 : Math.max(84, Math.min(134, vh * 0.16));
     const byW = (availW - 12 * Math.max(0, cols - 1) - 10) / (cols * unitW);
     const byH = (maxTrayH - 10 * Math.max(0, rows - 1) - 4) / (rows * unitH);
-    return Math.max(0.18, Math.min(0.37, byW, byH));
+    return Math.max(isMobile() ? 0.07 : 0.18, Math.min(isMobile() ? 0.175 : 0.37, byW, byH));
   }
 
   function drawBoardAndTray(){
@@ -1231,11 +1507,15 @@
     tray.innerHTML = '';
     const thumbScale = computeTrayScale(tray, pz);
 
+    let pieceIdx = 0;
     for(const piece of pz.trayOrder){
       if(piece.placed) continue;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'pz-piece' + (piece.eliminated ? ' decoy-elim' : '') + (r.selectedId === piece.id ? ' selected' : '');
+      btn.className = 'pz-piece' + (!r._entered && isMobile() ? ' ts-piece-enter' : '') + (piece.eliminated ? ' decoy-elim' : '') + (r.selectedId === piece.id ? ' selected' : '');
+      btn.style.setProperty('--pi', String(pieceIdx++));
+      btn.dataset.pieceId = String(piece.id);
+      btn.setAttribute('aria-label', piece.eliminated ? `Fausse pièce écartée` : 'Pièce du bac, glisser ou toucher puis toucher une case');
       btn.style.setProperty('--scatter', (piece.scatterDeg || 0) + 'deg');
       btn.disabled = !!piece.eliminated;
       btn.title = piece.eliminated
@@ -1261,55 +1541,128 @@
 
       btn.addEventListener('contextmenu', ev => {
         ev.preventDefault(); if(!pz.allowRotate) return;
-        piece.rot = (piece.rot + 1) % 4; r.selectedId = piece.id; A.playRotate(); drawBoardAndTray();
+        piece.rot = (piece.rot + 1) % 4; r.selectedId = piece.id; A.playRotate(); drawBoardAndTray(); saveResume();
       });
 
       btn.addEventListener('pointerdown', ev => {
         if(ev.button === 2) return; ev.preventDefault();
-        const startX = ev.clientX, startY = ev.clientY; let dragging = false, ghost = null;
+        const startX = ev.clientX, startY = ev.clientY;
+        const coarse = isCoarse() || ev.pointerType === 'touch';
+        let dragging = false, ghost = null, lastX = startX, lastT = performance.now(), tilt = 0, ghostW = 0, ghostH = 0;
+        try { btn.setPointerCapture(ev.pointerId); } catch(e){}
+        const ghostCenter = pt => ({
+          x: pt.clientX,
+          y: coarse ? pt.clientY - ghostH * 0.72 - 16 : pt.clientY
+        });
+        const cellFromCenter = c => {
+          const rect = boardCv.getBoundingClientRect();
+          if(c.x < rect.left - 22 || c.x > rect.right + 22 || c.y < rect.top - 22 || c.y > rect.bottom + 22) return null;
+          const cx = Math.max(1, Math.min(pz.BW - 1, ((c.x - rect.left) / rect.width) * pz.BW));
+          const cy = Math.max(1, Math.min(pz.BH - 1, ((c.y - rect.top) / rect.height) * pz.BH));
+          return pz.cellAtCanvasPos(cx, cy);
+        };
+        const returnGhost = done => {
+          if(!ghost || mqReduced.matches){ if(ghost) ghost.remove(); done(); return; }
+          const from = ghost.getBoundingClientRect();
+          const to = btn.getBoundingClientRect();
+          const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+          const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+          const anim = ghost.animate([
+            { transform: `translate(-50%,-50%) rotate(${tilt}deg) scale(1.08)`, opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx * 0.55}px), calc(-50% + ${dy * 0.55 - 34}px)) rotate(${-tilt * 1.4}deg) scale(1.02)`, opacity: 1, offset: 0.55 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${piece.scatterDeg || 0}deg) scale(.72)`, opacity: .25 }
+          ], { duration: 330, easing: 'cubic-bezier(.2,1.35,.3,1)' });
+          anim.onfinish = () => { if(ghost) ghost.remove(); done(); };
+          anim.oncancel = () => { if(ghost) ghost.remove(); done(); };
+        };
         const onMove = mv => {
+          if(mv.pointerId !== ev.pointerId) return;
           const dist = Math.hypot(mv.clientX - startX, mv.clientY - startY);
-          if(!dragging && dist > 6){
-            dragging = true; r.selectedId = piece.id; A.playPick(); btn.style.opacity = '0.24';
+          if(!dragging && dist > (coarse ? 8 : 6)){
+            dragging = true; r.selectedId = piece.id; A.playPick(); buzz(8);
+            btn.classList.add('ts-drag-source'); document.body.classList.add('ts-dragging');
             ghost = document.createElement('canvas'); ghost.className = 'pz-drag-ghost' + (r.trayColorUsed ? ' tray-color-on' : '');
             ghost.width = piece.canvas.width; ghost.height = piece.canvas.height;
             const gctx = ghost.getContext('2d');
             gctx.save(); gctx.translate(ghost.width / 2, ghost.height / 2); gctx.rotate(piece.rot * (Math.PI / 2));
             gctx.drawImage(piece.canvas, -ghost.width / 2, -ghost.height / 2); gctx.restore();
             const rect = boardCv.getBoundingClientRect(); const scaleOnBoard = rect.width / pz.BW;
-            ghost.style.width = Math.round(piece.canvas.width * scaleOnBoard) + 'px';
-            ghost.style.height = Math.round(piece.canvas.height * scaleOnBoard) + 'px';
+            ghostW = Math.round(piece.canvas.width * scaleOnBoard);
+            ghostH = Math.round(piece.canvas.height * scaleOnBoard);
+            ghost.style.width = ghostW + 'px'; ghost.style.height = ghostH + 'px';
             document.body.appendChild(ghost);
           }
           if(dragging && ghost){
-            ghost.style.left = mv.clientX + 'px'; ghost.style.top = mv.clientY + 'px';
-            const rect = boardCv.getBoundingClientRect();
-            if(mv.clientX >= rect.left - 18 && mv.clientX <= rect.right + 18 && mv.clientY >= rect.top - 18 && mv.clientY <= rect.bottom + 18){
-              const cx = Math.max(1, Math.min(pz.BW - 1, ((mv.clientX - rect.left) / rect.width) * pz.BW));
-              const cy = Math.max(1, Math.min(pz.BH - 1, ((mv.clientY - rect.top) / rect.height) * pz.BH));
-              r.hoverCell = pz.cellAtCanvasPos(cx, cy);
-            } else { r.hoverCell = null; }
-            pz.renderBoard(boardCv, { revealed: r.revealed, solved: r.solved, hoverCell: r.hoverCell, theme });
+            const now = performance.now();
+            const vx = (mv.clientX - lastX) / Math.max(1, now - lastT);
+            lastX = mv.clientX; lastT = now;
+            tilt = Math.max(-11, Math.min(11, tilt * 0.72 + vx * 9));
+            let c = ghostCenter(mv);
+            const cell = cellFromCenter(c);
+            const prevCell = r.hoverCell;
+            r.hoverCell = cell;
+            let magnet = false;
+            if(cell && coarse){
+              const rect = boardCv.getBoundingClientRect();
+              const cellCx = rect.left + ((cell.col + 0.5) / pz.cols) * rect.width;
+              const cellCy = rect.top + ((cell.row + 0.5) / pz.rows) * rect.height;
+              if(Math.hypot(c.x - cellCx, c.y - cellCy) < 34){
+                c = { x: c.x + (cellCx - c.x) * 0.55, y: c.y + (cellCy - c.y) * 0.55 };
+                magnet = true;
+              }
+            }
+            ghost.classList.toggle('ts-ghost-magnet', magnet);
+            ghost.style.left = c.x + 'px'; ghost.style.top = c.y + 'px';
+            ghost.style.setProperty('--drag-rot', tilt.toFixed(1) + 'deg');
+            if(!prevCell || !cell || prevCell.row !== cell.row || prevCell.col !== cell.col){
+              if(cell && coarse) buzz(5);
+              pz.renderBoard(boardCv, { revealed: r.revealed, solved: r.solved, hoverCell: r.hoverCell, theme });
+            }
           }
+        };
+        const cleanup = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          btn.classList.remove('ts-drag-source');
+          document.body.classList.remove('ts-dragging');
         };
         const onUp = up => {
-          window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
-          btn.style.opacity = ''; if(ghost){ ghost.remove(); ghost = null; }
+          if(up.pointerId !== ev.pointerId) return;
+          cleanup();
           if(!dragging){
-            if(r.selectedId === piece.id && pz.allowRotate){ piece.rot = (piece.rot + 1) % 4; A.playRotate(); }
-            else { r.selectedId = piece.id; A.playPick(); }
-            drawBoardAndTray(); return;
+            const now = Date.now();
+            const doubleTap = coarse && lastTapPiece.id === piece.id && now - lastTapPiece.at < 380;
+            lastTapPiece = { id: piece.id, at: now };
+            if(pz.allowRotate && (doubleTap || (!coarse && r.selectedId === piece.id))){
+              piece.rot = (piece.rot + 1) % 4; r.selectedId = piece.id; A.playRotate(); buzz(10);
+            } else if(r.selectedId === piece.id && coarse && !pz.allowRotate){
+              r.selectedId = null; A.playClick();
+            } else { r.selectedId = piece.id; A.playPick(); buzz(8); }
+            drawBoardAndTray(); saveResume(); return;
           }
-          const rect = boardCv.getBoundingClientRect(); r.hoverCell = null;
-          if(up.clientX >= rect.left - 18 && up.clientX <= rect.right + 18 && up.clientY >= rect.top - 18 && up.clientY <= rect.bottom + 18){
-            const cx = Math.max(1, Math.min(pz.BW - 1, ((up.clientX - rect.left) / rect.width) * pz.BW));
-            const cy = Math.max(1, Math.min(pz.BH - 1, ((up.clientY - rect.top) / rect.height) * pz.BH));
-            const cell = pz.cellAtCanvasPos(cx, cy);
-            if(cell){ attemptPlacePiece(piece.id, cell.row, cell.col); return; }
+          const c = ghostCenter(up);
+          const cell = cellFromCenter(c);
+          r.hoverCell = null;
+          const trayRect = tray.getBoundingClientRect();
+          const overTray = up.clientX >= trayRect.left - 10 && up.clientX <= trayRect.right + 10 &&
+                           up.clientY >= trayRect.top - 14 && up.clientY <= trayRect.bottom + 14;
+          if(!cell || overTray){
+            /* Repose dans le bac : annulation douce, zéro pénalité. */
+            returnGhost(() => { ghost = null; pz.renderBoard(boardCv, { revealed: r.revealed, solved: r.solved, hoverCell: null, theme }); drawBoardAndTray(); });
+            return;
           }
-          pz.renderBoard(boardCv, { revealed: r.revealed, solved: r.solved, hoverCell: null, theme });
+          const willFail = piece.isDecoy || piece.row !== cell.row || piece.col !== cell.col || piece.rot !== 0;
+          if(willFail && coarse){
+            returnGhost(() => { ghost = null; attemptPlacePiece(piece.id, cell.row, cell.col); });
+          } else {
+            if(ghost){ ghost.remove(); ghost = null; }
+            attemptPlacePiece(piece.id, cell.row, cell.col);
+          }
         };
-        window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
       });
       tray.appendChild(btn);
     }
@@ -1322,7 +1675,7 @@
     let piece = r.puzzle.trayOrder.find(p => p.id === r.selectedId && !p.placed && !p.eliminated);
     if(!piece) piece = r.puzzle.trayOrder.find(p => !p.placed && !p.eliminated);
     if(!piece) return;
-    r.selectedId = piece.id; piece.rot = (piece.rot + 1) % 4; A.playRotate(); drawBoardAndTray();
+    r.selectedId = piece.id; piece.rot = (piece.rot + 1) % 4; A.playRotate(); buzz(10); drawBoardAndTray(); saveResume();
   }
 
   function kickBoard(cls){
@@ -1340,7 +1693,7 @@
       piece.eliminated = true; r.selectedId = null; r.hoverCell = null;
       r.decoysCaught++; session.combo = 0;
       deductPoints(PENALTY.decoyDrop);
-      A.playWrongDrop(); kickBoard('ts-shake-board');
+      buzz([22, 36, 22]); A.playWrongDrop(); kickBoard('ts-shake-board');
       r.mood = 'wink';
       r.quip = piece.isForged
         ? `Piège ! Cette pièce était sabotée : ${piece.decoyName}.`
@@ -1370,7 +1723,7 @@
       if(session.combo >= 3){ r.mood = 'hype'; r.quip = `Combo ×${session.combo}. Propre.`; popToast(`COMBO ×${session.combo}`, false, boardEl); }
       else { r.mood = 'win'; r.quip = pick(PIP_GOOD); popToast('CLIP', false, boardEl); }
       const placedCount = pz.pieces.filter(p => p.placed).length;
-      A.playSnap(placedCount / pz.pieces.length, session.combo);
+      buzz(session.combo >= 3 ? [14, 28, 14] : 14); A.playSnap(placedCount / pz.pieces.length, session.combo);
       if(placedCount === pz.pieces.length){
         const decoyList = pz.decoys || [];
         decoyList.forEach(d => { d.eliminated = true; });
@@ -1387,7 +1740,7 @@
     } else {
       session.combo = 0; r.wrongDrops++;
       deductPoints(PENALTY.wrongDrop);
-      A.playWrongDrop(); kickBoard('ts-shake-board');
+      buzz([18, 30, 18]); A.playWrongDrop(); kickBoard('ts-shake-board');
       r.mood = 'wrong'; r.quip = pick(PIP_BAD); popToast(`-${PENALTY.wrongDrop}`, true, boardEl);
       r.statusMsg = `Mauvaise case (-${PENALTY.wrongDrop} pts), combo à 0`;
       updatePlayInPlace();
@@ -1415,7 +1768,7 @@
       const em = earlyBtn.querySelector('em');
       if(em) em.textContent = locked ? `${placedCount}/${minF}` : 'TÔT';
     }
-    updateCompanion(); drawBoardAndTray();
+    updateCompanion(); drawBoardAndTray(); requestAnimationFrame(fitMobileBoard); saveResume();
   }
 
   function useHintPiece(){
@@ -1430,6 +1783,7 @@
       (r.puzzle.decoys || []).forEach(d => { d.eliminated = true; });
       r.solved = true; r.quip = 'Complet. Balance le pays.'; A.playPuzzleComplete(); renderPlay();
     } else updatePlayInPlace();
+    saveResume();
   }
 
   function useColorReveal(){
@@ -1473,7 +1827,7 @@
       if(judgeTimer) clearTimeout(judgeTimer);
       judgeTimer = setTimeout(() => { judgeTimer = null; finishRound(true, false, targetRound); }, 480);
     } else {
-      r.triesUsed++; session.combo = 0; A.playWrongGuess(); kickBoard('ts-shake-board');
+      r.triesUsed++; session.combo = 0; buzz([20, 34, 20]); A.playWrongGuess(); kickBoard('ts-shake-board');
       deductPoints(PENALTY.wrongGuess);
       if(r.triesUsed >= 3){ finishRound(false, false, r); return; }
       const guessedFlag = F.matchFlags(candidate, 1)[0];
@@ -1511,7 +1865,7 @@
       else if(r.roundLoss === 0){ r.verdict = 'Chapeau !'; r.seal = 'SANS FAUTE'; r.quip = 'Aucune perte. Chirurgical.'; }
       else if(r.roundLoss <= 20){ r.verdict = 'Bien vu !'; r.seal = 'BRAVO'; r.quip = 'Joli coup d’œil.'; }
       else { r.verdict = 'Dans la boîte.'; r.seal = 'VALIDÉ'; r.quip = 'Un timbre de plus dans le carnet.'; }
-      saveStore(); A.playReveal(r.roundLoss === 0);
+      saveStore(); buzz([18, 42, 18, 42, 28]); A.playReveal(r.roundLoss === 0);
       spawnBurstAt(window.innerWidth * 0.45, window.innerHeight * 0.42, session.mode.color, 26); flashScreen();
     }
     session.results.push({
@@ -1521,6 +1875,7 @@
       won, early: !r.solved && won, hints: r.hintCount, geoHint: r.geoHintUsed, colorUsed: r.trayColorUsed, sec: r.durationSec
     });
     renderPlay(); if(won) kickBoard('ts-kick');
+    saveResume();
   }
 
   function nextRound(){
@@ -1537,7 +1892,8 @@
 
   // --- 4. RÉSULTAT THÉMATIQUE (PIP-PEEK BANGER!) ---
   function finishSession(){
-    stopClock(); view = 'result';
+    stopClock(); view = 'result'; clearResume();
+    document.body.classList.remove('ts-playing', 'ts-kb'); kbOpen = false;
     const m = session.mode;
     const total = session.totalScore;
     const totalLost = START_POINTS - total;
@@ -1568,7 +1924,7 @@
       const tag = !r.won ? 'raté' : r.early ? 'au flair' : r.loss === 0 ? 'sans faute' : r.colorUsed ? 'couleur' : r.geoHint ? 'géo' : r.hints ? `indice ×${r.hints}` : 'validé';
       const lossTxt = (r.loss || 0) === 0 ? '0' : `-${r.loss}`;
       return `
-        <li style="--i:${i}; --m:${scoreColor(r.won ? Math.max(10, 100 - (r.loss || 0)) : 0)}">
+        <li style="--i:${i}; --fan:${(i - (session.results.length - 1) / 2) * 1.15}deg; --m:${scoreColor(r.won ? Math.max(10, 100 - (r.loss || 0)) : 0)}">
           <div class="ts-folio-flag"><canvas width="120" height="80" data-folio-idx="${i}"></canvas></div>
           <div class="ts-folio-info">
             <span class="ts-folio-name">${esc(r.flag.name)} <span class="ts-mono" style="opacity:0.6;font-size:11px">(${fmtSec(r.sec)})</span></span>
@@ -1584,6 +1940,7 @@
         <header class="ts-topbar">
           <button class="ts-logo-btn" id="btn-home">${logoHtml()}</button>
           <div class="ts-top-right">
+            ${window.TesseraPresence ? TesseraPresence.pillHtml() : ''}
             <button class="ts-key" id="btn-stats" style="--k:#C9F25A;--ki:#14171D">${ART.iconStats()}<span class="ktxt">Carnet</span></button>
             <button class="ts-key" id="btn-archive" style="--k:#FF5A36;--ki:#FAF6EE">${ART.iconArchive()}<span class="ktxt">Kiosque</span></button>
             <button class="ts-key sq" id="btn-mute" style="--k:#FAF6EE;--ki:#14171D" aria-pressed="${A.isMuted()}" title="Son">${ART.iconSound(A.isMuted())}</button>
@@ -1638,8 +1995,8 @@
     }, 22);
 
     const shareText = buildShareText(m, total, maxScore, session.results);
-    $('btn-home').onclick = () => { A.playClick(); transitionTo(renderHome, '#FAF6EE'); };
-    $('btn-back').onclick = () => { A.playClick(); transitionTo(renderHome, '#FAF6EE'); };
+    $('btn-home').onclick = () => { A.playClick(); transitionTo(renderHome, '#FAF6EE', true); };
+    $('btn-back').onclick = () => { A.playClick(); transitionTo(renderHome, '#FAF6EE', true); };
     $('btn-stats').onclick = () => { A.playPaperFlip(); openStatsSheet(); };
     $('btn-archive').onclick = () => { A.playPaperFlip(); openArchiveSheet(); };
     $('btn-mute').onclick = () => { A.toggleMute(); renderResultQuiet(); };
@@ -1734,7 +2091,7 @@
     $('sh-x').onclick = () => { A.playClick(); closeSheet(); };
     $('sh-bg').onclick = e => { if(e.target.id === 'sh-bg'){ A.playPaperFlip(); closeSheet(); } };
     sheetRoot.querySelectorAll('[data-day]').forEach(b => {
-      b.onpointerenter = () => A.playHover();
+      b.onpointerenter = () => { if(!isCoarse()) A.playHover(); };
       b.onclick = () => { const d = b.getAttribute('data-day'); A.playClick(); closeSheet(); transitionTo(() => startMode('daily', d), '#1E4ED8'); };
     });
   }
